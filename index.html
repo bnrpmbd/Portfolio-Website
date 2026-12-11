@@ -1,870 +1,1236 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <!-- Untuk mobile pull-to-refresh -->
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Portfolio - Banar Pambudi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banar Pambudi — Network, Cybersecurity &amp; Full-Stack Developer</title>
+    <meta name="description" content="Official portfolio of Banar Pambudi — Electrical Engineering (Information Technology Concentration) undergraduate at Diponegoro University focusing on Network Engineering, Cybersecurity, Full-Stack Web Development, and Computer Vision.">
+
+    <!-- Google Fonts: Bricolage Grotesque & Figtree -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        'cyber-blue': '#00d2ff',
-                        'cyber-purple': '#6366f1',
-                        'cyber-dark': '#0a0a0a',
-                        'cyber-gray': '#1a1a1a',
+                        stonebg: '#e8efec',
+                        stonesoft: '#e3ebe8',
+                        paper: '#f7f9f8',
+                        sage: '#d9e6e1',
+                        ink: '#14282e',
+                        muted: '#4f6166',
+                        tealbrand: '#0f4c5c',
+                        tealdark: '#0a3642',
+                        tealsoft: '#d0e5e4',
+                        brass: '#a97a2c',
+                        brasssoft: '#eee1c6',
+                        slatesoft: '#d8e2ec',
+                        leaf: '#dbe7d4',
                     },
                     fontFamily: {
-                        'cyber': ['Inter', 'system-ui', 'sans-serif'],
-                        'cyber-heading': ['Exo 2', 'Inter', 'sans-serif'],
-                    },
-                    animation: {
-                        'glow': 'glow 2s ease-in-out infinite alternate',
-                        'float': 'float 3s ease-in-out infinite',
-                        'slide-up': 'slideUp 0.8s ease-out',
-                        'typewriter': 'typewriter 4s steps(40) infinite',
+                        sans: ['Figtree', 'system-ui', 'sans-serif'],
+                        display: ['"Bricolage Grotesque"', 'Figtree', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Exo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <link rel="stylesheet" href="styles.css">
 
-    <!-- Favicon default -->
+    <!-- Favicons -->
     <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
-
-    <!-- PNG fallback -->
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
-
-    <!-- Untuk iOS/Android -->
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-
-    <!-- Progress Web App -->
     <link rel="manifest" href="assets/site.webmanifest">
-
-    <style>
-        /* Ensure page always starts from top */
-        html {
-            scroll-behavior: smooth;
-        }
-        
-        body {
-            scroll-behavior: smooth;
-            overscroll-behavior-x: none; /* Hanya blokir horizontal overscroll */
-            overscroll-behavior-y: auto; /* Izinkan vertical overscroll untuk pull-to-refresh */
-        }
-        
-        /* Pastikan pull-to-refresh berfungsi di mobile */
-        @media (max-width: 768px) {
-            html, body {
-                overscroll-behavior-y: auto; /* Aktifkan pull-to-refresh untuk mobile */
-                -webkit-overflow-scrolling: touch; /* Smooth scrolling untuk iOS */
-                touch-action: pan-y; /* Izinkan vertical panning untuk pull-to-refresh */
-            }
-            
-            /* Pastikan scroll container tidak memblokir touch events */
-            * {
-                touch-action: manipulation; /* Optimasi touch response */
-            }
-        }
-        
-        @keyframes glow {
-            from { box-shadow: 0 0 20px #00d2ff; }
-            to { box-shadow: 0 0 30px #00d2ff, 0 0 40px #6366f1; }
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-        
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(50px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        /* Initial state untuk sections agar tidak terlihat dulu sebelum animasi */
-        section:not(#home) {
-            opacity: 0;
-            transform: translateY(50px);
-        }
-        
-        /* State setelah animasi dimulai */
-        section.animate-slide-up {
-            animation: slideUp 0.8s ease-out forwards;
-        }
-        
-        .typewriter {
-            overflow: hidden;
-            white-space: nowrap;
-            max-width: 100%;
-            min-height: 1.5em; /* Ensure consistent height */
-        }
-        
-        /* Mobile responsive typewriter */
-        @media (max-width: 768px) {
-            .typewriter {
-                white-space: normal; /* Allow wrapping for longer text */
-                line-height: 1.4;
-                font-size: 0.85rem;
-                padding: 0 0.5rem;
-                overflow: hidden;
-                max-width: calc(100vw - 2rem); /* Prevent overflow */
-                word-wrap: break-word;
-                height: auto; /* Allow height adjustment */
-                min-height: 2.8em; /* Space for 2 lines */
-            }
-            
-            /* Better mobile spacing */
-            .container {
-                padding-left: 1rem;
-                padding-right: 1rem;
-            }
-            
-            /* Mobile contact cards */
-            .contact-card {
-                margin-bottom: 1rem;
-            }
-            
-            /* Hero section mobile adjustment */
-            #home {
-                padding-top: 6rem;
-                min-height: 100vh;
-            }
-        }
-        
-        .gradient-bg {
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2a2a2a 100%);
-        }
-        
-        .card-hover {
-            transition: all 0.3s ease;
-        }
-        
-        .card-hover:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 210, 255, 0.3);
-        }
-        
-        .neon-border {
-            border: 2px solid transparent;
-            background: linear-gradient(45deg, #00d2ff, #6366f1, #00d2ff) border-box;
-            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: destination-out;
-            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-            mask-composite: exclude;
-        }
-        
-        .cyber-grid {
-            background-image: 
-                linear-gradient(rgba(0, 210, 255, 0.1) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 210, 255, 0.1) 1px, transparent 1px);
-            background-size: 20px 20px;
-        }
-        
-        /* Custom font styling untuk readability */
-        body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            font-weight: 400;
-            line-height: 1.6;
-            letter-spacing: 0.01em;
-        }
-        
-        /* Headings menggunakan font yang lebih stylish tapi tetap readable */
-        h1, h2, h3, h4, h5, h6, .font-cyber-heading {
-            font-family: 'Exo 2', 'Inter', sans-serif;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-        }
-        
-        /* Navigation dan elemen penting*/
-        .nav-brand, .typewriter, .cyber-text {
-            font-family: 'Exo 2', 'Inter', sans-serif;
-            font-weight: 600;
-        }
-        
-        /* Static glow effect untuk logo */
-        .logo-glow-static {
-            box-shadow: 
-                0 0 8px rgba(0, 210, 255, 0.3),
-                0 0 16px rgba(0, 210, 255, 0.2),
-                0 0 24px rgba(0, 210, 255, 0.1);
-        }
-    </style>
 </head>
-<body class="bg-cyber-dark text-white font-cyber overflow-x-hidden">
+<body class="bg-stonebg text-ink antialiased selection:bg-tealbrand selection:text-white">
+
     <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 backdrop-blur-lg bg-cyber-dark/80 border-b border-cyber-blue/20">
-        <div class="container mx-auto px-6 py-4">
-            <div class="flex justify-between items-center">
-                <div class="text-2xl font-bold text-cyber-blue cyber-text nav-brand flex items-center space-x-1">
-                    <div class="w-10 h-10 flex items-center justify-center rounded-full overflow-hidden border border-cyber-blue/30 p-[1px] logo-glow-static">
-                        <img src="assets/Logo_Portfolio.jpg" alt="BNRPMBD Logo" class="w-full h-full object-cover rounded-full" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-cyber-blue to-cyber-purple rounded-full" style="display: none;">
-                            <i class="fas fa-code text-white text-xl"></i>
-                        </div>
-                    </div>
-                    <span>BNRPMBD</span>
+    <nav id="navbar" class="fixed top-0 inset-x-0 z-50 nav-glass transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 py-3.5 flex items-center justify-between">
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-full overflow-hidden border border-tealbrand/20 bg-white flex items-center justify-center">
+                    <img src="assets/Logo_Portfolio.jpg" alt="Banar Pambudi Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="hidden text-xs font-bold text-tealbrand">BP</span>
                 </div>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#home" class="hover:text-cyber-blue transition-colors">Home</a>
-                    <a href="#about" class="hover:text-cyber-blue transition-colors">About</a>
-                    <a href="#projects" class="hover:text-cyber-blue transition-colors">Projects</a>
-                    <a href="#contact" class="hover:text-cyber-blue transition-colors">Contact</a>
-                </div>
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" class="text-cyber-blue">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
-                </div>
+                <span class="font-display font-semibold tracking-tight text-ink text-lg">Banar Pambudi</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-ink/70">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#certifications" class="nav-link">Credentials</a>
+                <a href="#contact" class="px-5 py-2 rounded-full bg-tealbrand text-white hover:bg-tealdark transition-colors">Contact</a>
             </div>
+
+            <button id="mobile-menu-btn" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg text-ink hover:bg-tealbrand/10 transition-colors">
+                <i class="fas fa-bars text-lg"></i>
+            </button>
         </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-cyber-gray/95 backdrop-blur-lg">
-            <div class="px-6 py-4 space-y-4">
-                <a href="#home" class="block hover:text-cyber-blue transition-colors">Home</a>
-                <a href="#about" class="block hover:text-cyber-blue transition-colors">About</a>
-                <a href="#projects" class="block hover:text-cyber-blue transition-colors">Projects</a>
-                <a href="#contact" class="block hover:text-cyber-blue transition-colors">Contact</a>
-            </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-paper border-b border-tealbrand/10 px-6 py-5 space-y-3 text-sm font-medium">
+            <a href="#about" class="block py-1.5 text-ink/80 hover:text-tealbrand">About</a>
+            <a href="#experience" class="block py-1.5 text-ink/80 hover:text-tealbrand">Experience</a>
+            <a href="#projects" class="block py-1.5 text-ink/80 hover:text-tealbrand">Projects</a>
+            <a href="#certifications" class="block py-1.5 text-ink/80 hover:text-tealbrand">Credentials</a>
+            <a href="#contact" class="block py-2.5 text-center rounded-full bg-tealbrand text-white font-semibold mt-2">Get in Touch</a>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="min-h-screen flex items-center justify-center relative bg-cyber-dark pt-20 md:pt-0">
-        <div class="container mx-auto px-4 md:px-6 relative z-10">
-            <div class="text-center">
-                <div class="animate-float mb-8 mt-8 md:mt-0">
-                    <div class="w-32 h-32 md:w-40 md:h-40 mx-auto rounded-full border-4 border-cyber-blue/50 p-2 animate-glow">
-                        <div class="w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-cyber-blue to-cyber-purple">
-                            <img src="assets/Foto.png" alt="Profile Photo" class="w-full h-full object-cover rounded-full" id="profile-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="w-full h-full flex items-center justify-center" style="display: none;">
-                                <i class="fas fa-user text-4xl md:text-6xl text-white"></i>
-                            </div>
-                        </div>
-                    </div>
+<!-- Hero Section -->
+    <header id="home" class="hero relative overflow-hidden pt-32 pb-24 md:pt-44 md:pb-32 px-6">
+        <canvas id="net-canvas" class="absolute inset-0 w-full h-full" aria-hidden="true"></canvas>
+        <div class="relative max-w-6xl mx-auto grid lg:grid-cols-12 gap-16 items-center">
+            <div class="lg:col-span-7">
+                <div class="hero-in inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/70 border border-tealbrand/15 text-tealbrand text-sm font-medium" style="--d:0ms">
+                    <span class="w-2 h-2 rounded-full bg-tealbrand animate-pulse"></span>
+                    Electrical Engineering (IT) • Diponegoro University
                 </div>
-                <h1 class="text-3xl md:text-5xl lg:text-7xl font-bold mb-6 animate-slide-up px-4">
-                    Hello, I'm <span class="text-cyber-blue">Banar Pambudi</span>
+
+                <h1 class="hero-in font-display text-[clamp(2.4rem,5vw,4.4rem)] font-semibold tracking-[-0.035em] leading-[1.02] text-ink mt-7" style="--d:120ms">
+                    Designing resilient networks <span class="text-tealbrand">&amp; scalable web systems</span>
                 </h1>
-                <div class="text-lg md:text-xl lg:text-2xl mb-8 min-h-[2rem] md:min-h-[2.5rem]">
-                    <span class="typewriter text-cyber-blue text-center block px-4">WebDev and Robotics Enthusiast | Undergraduate student of Electrical Engineering</span>
-                </div>
-                <p class="text-base md:text-lg lg:text-xl text-gray-300 mb-12 max-w-2xl mx-auto px-4">
-                    Passionate about creating innovative digital solutions with cutting-edge technology
+
+                <p class="hero-in text-base sm:text-lg text-ink/70 max-w-xl leading-relaxed mt-7" style="--d:260ms">
+                    I am <strong class="font-semibold text-ink">Banar Pambudi</strong>, an Electrical Engineering undergraduate majoring in Information Technology (GPA 3.69/4.00) focusing on Enterprise Network Engineering, Cybersecurity, and Full-Stack Web Development.
                 </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center px-4">
-                    <button id="view-work-btn" class="px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-cyber-blue to-cyber-purple rounded-lg font-bold hover:scale-105 transition-transform">
-                        View My Work
-                    </button>
-                    <a href="assets/CV_Teknologi-Informasi_ENG.pdf" download="CV_Teknologi-Informasi_ENG.pdf" class="px-6 md:px-8 py-3 md:py-4 border-2 border-cyber-blue text-cyber-blue rounded-lg font-bold hover:bg-cyber-blue hover:text-cyber-dark transition-colors text-center">
-                        <i class="fas fa-download mr-2"></i>Download CV
+
+                <div class="hero-in flex flex-wrap items-center gap-3.5 mt-9" style="--d:380ms">
+                    <a href="#projects" class="btn-primary">
+                        View Projects <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                    <a href="assets/CV_Banar%20Pambudi_Technology%20Information.pdf" download="CV_Banar_Pambudi.pdf" class="btn-ghost">
+                        <i class="fas fa-file-arrow-down mr-2 text-tealbrand"></i>Download CV
+                    </a>
+                </div>
+
+                <div class="hero-in mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-ink/60 text-sm" style="--d:500ms">
+                    <a href="https://github.com/bnrpmbd" target="_blank" rel="noopener noreferrer" class="hover:text-tealbrand transition-colors flex items-center gap-2">
+                        <i class="fab fa-github text-base"></i> GitHub
+                    </a>
+                    <a href="https://linkedin.com/in/banarpambudi" target="_blank" rel="noopener noreferrer" class="hover:text-tealbrand transition-colors flex items-center gap-2">
+                        <i class="fab fa-linkedin text-base"></i> LinkedIn
+                    </a>
+                    <a href="mailto:banarpambudi.ti@gmail.com" class="hover:text-tealbrand transition-colors flex items-center gap-2">
+                        <i class="fas fa-envelope text-base"></i> banarpambudi.ti@gmail.com
                     </a>
                 </div>
             </div>
+
+            <div class="hero-in lg:col-span-5" style="--d:300ms">
+                <div class="relative w-full max-w-sm mx-auto lg:ml-auto">
+                    <div class="absolute inset-0 translate-x-5 translate-y-5 rounded-[2rem] bg-brasssoft"></div>
+                    <div class="relative aspect-[4/5] rounded-[2rem] overflow-hidden bg-tealsoft border-4 border-white shadow-[0_24px_48px_-24px_rgba(15,76,92,0.45)]">
+                        <img src="assets/Foto.jpeg" alt="Banar Pambudi" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden w-full h-full items-center justify-center bg-tealsoft text-tealbrand">
+                            <span class="font-display text-8xl font-semibold tracking-tight">BP</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-8 bg-white rounded-2xl p-4 shadow-[0_16px_32px_-16px_rgba(15,76,92,0.35)] max-w-[260px]">
+                        <p class="text-xs font-semibold text-brass">Certified in</p>
+                        <p class="text-sm font-semibold text-ink mt-0.5 leading-snug">
+                            HCIA-Security, HCIA-Cloud, Cisco CCNA &amp; Network Security
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
-        
-        <!-- Floating Elements -->
-        <div class="absolute top-20 left-10 animate-float" style="animation-delay: 0.5s;">
-            <div class="w-4 h-4 bg-cyber-blue rounded-full opacity-60"></div>
-        </div>
-        <div class="absolute top-40 right-20 animate-float" style="animation-delay: 1s;">
-            <div class="w-6 h-6 border-2 border-cyber-purple rotate-45 opacity-40"></div>
-        </div>
-        <div class="absolute bottom-40 left-20 animate-float" style="animation-delay: 1.5s;">
-            <div class="w-8 h-8 border-2 border-cyber-blue rounded-full opacity-30"></div>
+    </header>
+
+<!-- About & Core Competencies -->
+    <section id="about" class="py-24 md:py-32 px-6 bg-paper">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-14 lg:gap-16">
+                <div class="lg:col-span-5">
+                    <h2 class="section-title !text-4xl sm:!text-5xl xl:!text-[3.35rem] !leading-[1.08]">
+                        Bridging network infrastructure and modern software engineering
+                    </h2>
+                    <p class="text-ink/70 mt-6 leading-relaxed">
+                        With an academic background in Electrical Engineering (Information Technology Concentration) at Diponegoro University (GPA 3.69/4.00), I combine physical network architecture and cybersecurity expertise with production-ready web application development.
+                    </p>
+                    <p class="text-ink/70 mt-4 leading-relaxed">
+                        Alongside teaching computer networking labs on physical Huawei enterprise hardware, I build full-stack web systems (Laravel, Filament, Next.js) and lead the computer vision division (YOLOv12 &amp; ROS2) for an autonomous humanoid robotics team.
+                    </p>
+
+                    <div class="grid grid-cols-3 mt-10 divide-x divide-tealbrand/15">
+                        <div class="pr-4">
+                            <div class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-tealbrand">15+</div>
+                            <div class="text-sm text-ink/60 mt-1">Technical Projects</div>
+                        </div>
+                        <div class="px-4 sm:px-6">
+                            <div class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-tealbrand">3.69</div>
+                            <div class="text-sm text-ink/60 mt-1">GPA / 4.00</div>
+                        </div>
+                        <div class="pl-4 sm:pl-6">
+                            <div class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-tealbrand">5+</div>
+                            <div class="text-sm text-ink/60 mt-1">Industry Certs</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5 pb-8">
+                    <div class="skill-card bg-tealsoft rounded-tl-[3.5rem]">
+                        <div class="w-11 h-11 rounded-full bg-white/80 text-tealbrand flex items-center justify-center mb-5">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <h3 class="font-display font-semibold text-ink text-xl tracking-tight mb-2">Networking &amp; Cybersecurity</h3>
+                        <p class="text-sm text-ink/65 mb-5 leading-relaxed">Enterprise topology design, VLAN segmentation &amp; subnetting, and perimeter security hardening.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">OSPF &amp; BGP</span>
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">VLAN &amp; NAT</span>
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">Huawei VRP / eNSP</span>
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">Cisco IOS</span>
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">IPsec VPN &amp; IPS</span>
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">Cryptography (AES/DES)</span>
+                        </div>
+                    </div>
+                    <div class="skill-card bg-brasssoft sm:translate-y-8 rounded-tr-[3.5rem]">
+                        <div class="w-11 h-11 rounded-full bg-white/80 text-tealbrand flex items-center justify-center mb-5">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3 class="font-display font-semibold text-ink text-xl tracking-tight mb-2">Full-Stack Web Development</h3>
+                        <p class="text-sm text-ink/65 mb-5 leading-relaxed">Modern web application engineering, admin dashboards, and workflow automation.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">Laravel &amp; Filament</span>
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">Next.js 14 &amp; React</span>
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">TypeScript / JS</span>
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">Tailwind CSS</span>
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">PHP &amp; REST API</span>
+                        </div>
+                    </div>
+                    <div class="skill-card bg-slatesoft rounded-bl-[3.5rem]">
+                        <div class="w-11 h-11 rounded-full bg-white/80 text-tealbrand flex items-center justify-center mb-5">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3 class="font-display font-semibold text-ink text-xl tracking-tight mb-2">Databases &amp; Cloud Ops</h3>
+                        <p class="text-sm text-ink/65 mb-5 leading-relaxed">Relational database administration, cloud infrastructure, and automated CI/CD pipelines.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">MySQL</span>
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">PostgreSQL &amp; Supabase</span>
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">openGauss</span>
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">Huawei Cloud</span>
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">Git &amp; Vercel CI/CD</span>
+                        </div>
+                    </div>
+                    <div class="skill-card bg-leaf sm:translate-y-8 rounded-br-[3.5rem]">
+                        <div class="w-11 h-11 rounded-full bg-white/80 text-tealbrand flex items-center justify-center mb-5">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h3 class="font-display font-semibold text-ink text-xl tracking-tight mb-2">AI, Robotics &amp; Embedded</h3>
+                        <p class="text-sm text-ink/65 mb-5 leading-relaxed">Real-time object detection for autonomous robotics and embedded microcontroller programming.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">Python &amp; C++</span>
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">ROS2 (rclpy)</span>
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">YOLOv12 / YOLOv5</span>
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">OpenCV</span>
+                            <span class="px-2.5 py-1 bg-white/70 rounded-full text-xs text-ink/80">8051 &amp; Proteus</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-20 bg-cyber-dark">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">About <span class="text-cyber-blue">Me</span></h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-cyber-blue to-cyber-purple mx-auto"></div>
+<!-- Experience & Leadership Timeline -->
+    <section id="experience" class="py-24 md:py-32 px-6 bg-sage">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="section-title max-w-3xl mb-12">
+                Work, laboratory &amp; leadership roles
+            </h2>
+
+            <div class="grid sm:grid-cols-3 gap-4 mb-16">
+                <div class="hl-tile"><div class="hl-num">Top 8</div><p class="text-sm text-ink/70 mt-2">National Top 8 finalist in KRI Humanoid Soccer Robot division</p></div>
+                <div class="hl-tile"><div class="hl-num">2</div><p class="text-sm text-ink/70 mt-2">Laboratory teaching assistant roles</p></div>
+                <div class="hl-tile"><div class="hl-num">2</div><p class="text-sm text-ink/70 mt-2">Active ongoing roles</p></div>
             </div>
-            
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6">
-                    <p class="text-lg leading-relaxed text-gray-300">
-                        I am an undergraduate student in Electrical Engineering with a concentration in Information Technology. Currently, I am an active member of the vision program team at EWS Bascorro (Humanoid Soccer Robot), focusing on developing computer vision solutions.
-                    </p>
-                    <p class="text-lg leading-relaxed text-gray-300">
-                        In addition, I am also interested in web development.
-                    </p>
-                    
-                    <div class="grid grid-cols-2 gap-4 mt-8">
-                        <div class="text-center p-4 bg-cyber-dark rounded-lg border border-cyber-blue/20">
-                            <div class="text-3xl font-bold text-cyber-blue">5+</div>
-                            <div class="text-sm text-gray-400">Projects</div>
-                        </div>
-                        <div class="text-center p-4 bg-cyber-dark rounded-lg border border-cyber-blue/20">
-                            <div class="text-3xl font-bold text-cyber-blue">2+</div>
-                            <div class="text-sm text-gray-400">Years Experience</div>
-                        </div>
-                    </div>
+
+            <div class="grid lg:grid-cols-2 gap-14 lg:gap-16">
+                <div>
+                    <h3 class="font-display text-2xl font-bold text-ink mb-8">Work &amp; Laboratory Experience</h3>
+                    <ol class="tl">
+                        <li class="tl-item">
+                            <span class="tl-dot tl-now"></span>
+                            <div class="tl-card">
+                                <span class="tl-icon work"><i class="fas fa-chalkboard-user"></i></span>
+                                <div class="min-w-0">
+                                    <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-tealbrand text-white mb-2">Sep 2026 – Present</span>
+                                    <h4 class="font-display font-bold text-ink text-lg leading-snug tracking-tight">Laboratory Teaching Assistant — Computer Networks &amp; Data Comm</h4>
+                                    <p class="text-sm text-tealbrand font-semibold mt-0.5">Diponegoro University • Semarang</p>
+                                    <p class="text-sm text-ink/70 mt-3 leading-relaxed">Led the laboratory transition from simulation to physical Huawei enterprise routers and switches. Guided students through OSPF, BGP, Static Routing, VLAN, Subnetting, NAT, and physical-layer data communication configurations.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="tl-item">
+                            <span class="tl-dot"></span>
+                            <div class="tl-card">
+                                <span class="tl-icon work"><i class="fas fa-code"></i></span>
+                                <div class="min-w-0">
+                                    <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-stonebg text-ink/70 mb-2">Feb 2026 – Apr 2026</span>
+                                    <h4 class="font-display font-bold text-ink text-lg leading-snug tracking-tight">Software Developer Intern</h4>
+                                    <p class="text-sm text-tealbrand font-semibold mt-0.5">PT DES Teknologi Informasi (DESNET)</p>
+                                    <p class="text-sm text-ink/70 mt-3 leading-relaxed">Designed and built a full-stack consultation scheduling prototype for <em>Online Sales Consulting (OSC)</em> using Laravel, Filament PHP, and MySQL, featuring automated D-1 email reminders, Minutes of Meeting (MOM) PDF generation, RBAC, and Google reCAPTCHA v3.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="tl-item">
+                            <span class="tl-dot"></span>
+                            <div class="tl-card">
+                                <span class="tl-icon work"><i class="fas fa-chalkboard-user"></i></span>
+                                <div class="min-w-0">
+                                    <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-stonebg text-ink/70 mb-2">Feb 2026 – Jun 2026</span>
+                                    <h4 class="font-display font-bold text-ink text-lg leading-snug tracking-tight">Laboratory Teaching Assistant — Algorithm &amp; Programming</h4>
+                                    <p class="text-sm text-tealbrand font-semibold mt-0.5">Diponegoro University • Semarang</p>
+                                    <p class="text-sm text-ink/70 mt-3 leading-relaxed">Mentored undergraduate students in programming fundamentals, data structures, and data analysis/visualization using Python, Pandas, Matplotlib, and Seaborn. Awarded a Certificate of Appreciation by the Department of Electrical Engineering.</p>
+                                </div>
+                            </div>
+                        </li>
+                    </ol>
                 </div>
-                
-                <div class="space-y-6">
-                    <h3 class="text-2xl font-bold mb-6 text-cyber-blue">Skills & Technologies</h3>
-                    
-                    <div class="space-y-4">
-                        <div class="skill-item" data-skill="70">
-                            <div class="flex justify-between mb-2">
-                                <span>Python</span>
-                                <span class="text-cyber-blue">70%</span>
+
+                <div>
+                    <h3 class="font-display text-2xl font-bold text-ink mb-8">Leadership &amp; Education</h3>
+                    <ol class="tl">
+                        <li class="tl-item">
+                            <span class="tl-dot tl-now"></span>
+                            <div class="tl-card">
+                                <span class="tl-icon lead"><i class="fas fa-people-group"></i></span>
+                                <div class="min-w-0">
+                                    <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-tealbrand text-white mb-2">Apr 2026 – Present</span>
+                                    <h4 class="font-display font-bold text-ink text-lg leading-snug tracking-tight">Vice Head — Information Technology Concentration Bureau (BKTI)</h4>
+                                    <p class="text-sm text-tealbrand font-semibold mt-0.5">Information Technology Concentration Bureau (BKTI) UNDIP</p>
+                                    <p class="text-sm text-ink/70 mt-3 leading-relaxed">Assisted the Bureau Head in strategic planning, internal organizational governance, and coordinating technical skill-development programs and workshops for members.</p>
+                                </div>
                             </div>
-                            <div class="w-full bg-cyber-dark rounded-full h-3">
-                                <div class="bg-gradient-to-r from-cyber-blue to-cyber-purple h-3 rounded-full skill-bar" style="width: 0%" data-width="70%"></div>
+                        </li>
+                        <li class="tl-item">
+                            <span class="tl-dot"></span>
+                            <div class="tl-card">
+                                <span class="tl-icon lead"><i class="fas fa-robot"></i></span>
+                                <div class="min-w-0">
+                                    <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-stonebg text-ink/70 mb-2">Jan 2024 – Jan 2026</span>
+                                    <h4 class="font-display font-bold text-ink text-lg leading-snug tracking-tight">Head of Vision Programming Division &amp; Senior Programmer</h4>
+                                    <p class="text-sm text-tealbrand font-semibold mt-0.5">URDC EWS Bascorro Team (Humanoid Soccer Robot)</p>
+                                    <p class="text-sm text-ink/70 mt-3 leading-relaxed">Led the Vision Programming division and integrated real-time YOLOv12 &amp; YOLOv5 object detection into ROS2 (Python, OpenCV, rclpy) for ball, goalpost, and opponent perception at the national KRI competition (Top 8 Finalist).</p>
+                                </div>
                             </div>
-                        </div>
-                        
-                        <div class="skill-item" data-skill="50">
-                            <div class="flex justify-between mb-2">
-                                <span>C++</span>
-                                <span class="text-cyber-blue">55%</span>
+                        </li>
+                        <li class="tl-item">
+                            <span class="tl-dot"></span>
+                            <div class="tl-card">
+                                <span class="tl-icon lead"><i class="fas fa-graduation-cap"></i></span>
+                                <div class="min-w-0">
+                                    <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-stonebg text-ink/70 mb-2">GPA 3.69 / 4.00</span>
+                                    <h4 class="font-display font-bold text-ink text-lg leading-snug tracking-tight">Bachelor of Engineering (S.T.) — Electrical Engineering</h4>
+                                    <p class="text-sm text-tealbrand font-semibold mt-0.5">Diponegoro University • Information Technology Concentration</p>
+                                    <p class="text-sm text-ink/70 mt-3 leading-relaxed"><strong class="text-ink">Relevant Coursework:</strong> Computer Networks, Network Security, Data Communications, Web Development, Software Engineering, Database Systems, Data Structures &amp; Algorithms, Intelligent Computing.</p>
+                                </div>
                             </div>
-                            <div class="w-full bg-cyber-dark rounded-full h-3">
-                                <div class="bg-gradient-to-r from-cyber-blue to-cyber-purple h-3 rounded-full skill-bar" style="width: 0%" data-width="55%"></div>
-                            </div>
-                        </div>
-                        
-                        <div class="skill-item" data-skill="60">
-                            <div class="flex justify-between mb-2">
-                                <span>JavaScript</span>
-                                <span class="text-cyber-blue">45%</span>
-                            </div>
-                            <div class="w-full bg-cyber-dark rounded-full h-3">
-                                <div class="bg-gradient-to-r from-cyber-blue to-cyber-purple h-3 rounded-full skill-bar" style="width: 0%" data-width="45%"></div>
-                            </div>
-                        </div>
-                        
-                        <div class="skill-item" data-skill="35">
-                            <div class="flex justify-between mb-2">
-                                <span>Tailwind CSS</span>
-                                <span class="text-cyber-blue">35%</span>
-                            </div>
-                            <div class="w-full bg-cyber-dark rounded-full h-3">
-                                <div class="bg-gradient-to-r from-cyber-blue to-cyber-purple h-3 rounded-full skill-bar" style="width: 0%" data-width="35%"></div>
-                            </div>
-                        </div>
-                    </div>
+                        </li>
+                    </ol>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 bg-cyber-dark">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">My <span class="text-cyber-blue">Projects</span></h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-cyber-blue to-cyber-purple mx-auto mb-8"></div>
-                <p class="text-xl text-gray-300 max-w-2xl mx-auto">
-                    Here are some projects I have worked on
-                </p>
-            </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Project 1 -->
-                <div class="card-hover bg-cyber-gray rounded-xl p-6 border border-cyber-blue/20">
-                    <div class="mb-6">
-                        <div class="w-full h-48 bg-gradient-to-br from-cyber-blue/20 to-cyber-purple/20 rounded-lg overflow-hidden relative group cursor-pointer view-project-area" data-project="project1">
-                            <img src="assets/Projects/Form_Laporan_Anomali.png" alt="Form Laporan Anomali Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-cyber-blue/20 to-cyber-purple/20" style="display: none;">
-                                <i class="fas fa-robot text-6xl text-cyber-blue"></i>
-                            </div>
-                            <div class="absolute inset-0 bg-cyber-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                <div class="text-center">
-                                    <i class="fas fa-search-plus text-3xl text-white mb-2"></i>
-                                    <p class="text-white font-bold">View Project</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-cyber-blue">Website Form Laporan Anomali</h3>
-                    <p class="text-gray-300 mb-4">
-                        A lightweight, browser-based anomaly reporting app built with Google Apps Script that validates inputs, timestamps entries, and auto-summarizes morning/evening reports into Google Sheets — fast, reliable, and ready for daily operations.
+<!-- Selected & Archived Projects Section -->
+    <section id="projects" class="py-24 md:py-32 px-6 bg-paper">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+                <div class="max-w-xl">
+                    <h2 class="section-title">Selected &amp; archived projects</h2>
+                    <p class="text-ink/70 mt-5 leading-relaxed">
+                        A collection of recent projects in enterprise network architecture and full-stack web development, alongside earlier work in robotics vision, numerical computing, and embedded systems.
                     </p>
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="px-3 py-1 bg-cyber-blue/20 text-cyber-blue rounded-full text-sm">Google Apps Script</span>
-                        <span class="px-3 py-1 bg-cyber-blue/20 text-cyber-blue rounded-full text-sm">HTML5/CSS3</span>
-                        <span class="px-3 py-1 bg-cyber-blue/20 text-cyber-blue rounded-full text-sm">JavaScript (Vanilla)</span>
-                        <span class="px-3 py-1 bg-cyber-blue/20 text-cyber-blue rounded-full text-sm">Google Sheets</span>
-                    </div>
-                    <div class="flex gap-4">
-                        <button class="view-project-btn flex-1 py-2 bg-cyber-blue text-cyber-dark rounded-lg font-bold hover:bg-cyber-blue/80 transition-colors" data-project="project1">
-                            <i class="fas fa-eye mr-2"></i>View
-                        </button>
-                        <a href="https://github.com/bnrpmbd/Form-Laporan-Anomali" target="_blank" class="flex-1 py-2 border border-cyber-blue text-cyber-blue rounded-lg font-bold hover:bg-cyber-blue hover:text-cyber-dark transition-colors text-center">
-                            <i class="fab fa-github mr-2"></i>Code
-                        </a>
-                    </div>
                 </div>
-                
-                <!-- Project 2 -->
-                <div class="card-hover bg-cyber-gray rounded-xl p-6 border border-cyber-blue/20">
-                    <div class="mb-6">
-                        <div class="w-full h-48 bg-gradient-to-br from-cyber-purple/20 to-cyber-blue/20 rounded-lg overflow-hidden relative group cursor-pointer view-project-area" data-project="project2">
-                            <img src="assets/Projects/Website_Portofolio.png" alt="Portfolio Website Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-cyber-purple/20 to-cyber-blue/20" style="display: none;">
-                                <i class="fas fa-briefcase text-6xl text-cyber-purple"></i>
-                            </div>
-                            <div class="absolute inset-0 bg-cyber-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                <div class="text-center">
-                                    <i class="fas fa-search-plus text-3xl text-white mb-2"></i>
-                                    <p class="text-white font-bold">View Project</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-cyber-blue">Portfolio Website</h3>
-                    <p class="text-gray-300 mb-4">
-                        A modern, responsive personal portfolio website with a futuristic/cyberpunk visual style, smooth animations, and clear sections for Home, About, Skills, Projects, and Contact — optimized for quick navigation and showcasing work.
-                    </p>
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="px-3 py-1 bg-cyber-purple/20 text-cyber-purple rounded-full text-sm">HTML5</span>
-                        <span class="px-3 py-1 bg-cyber-purple/20 text-cyber-purple rounded-full text-sm">CSS3</span>
-                        <span class="px-3 py-1 bg-cyber-purple/20 text-cyber-purple rounded-full text-sm">Vanilla JavaScript</span>
-                        <span class="px-3 py-1 bg-cyber-purple/20 text-cyber-purple rounded-full text-sm">Google Fonts/Font Awesome</span>
-                        <span class="px-3 py-1 bg-cyber-purple/20 text-cyber-purple rounded-full text-sm">GitHub Pages</span>
-                    </div>
-                    <div class="flex gap-4">
-                        <button class="view-project-btn flex-1 py-2 bg-cyber-purple text-white rounded-lg font-bold hover:bg-cyber-purple/80 transition-colors" data-project="project2">
-                            <i class="fas fa-eye mr-2"></i>View
-                        </button>
-                        <a href="https://github.com/bnrpmbd/Portfolio-Website" target="_blank" class="flex-1 py-2 border border-cyber-purple text-cyber-purple rounded-lg font-bold hover:bg-cyber-purple hover:text-white transition-colors text-center">
-                            <i class="fab fa-github mr-2"></i>Code
-                        </a>
-                    </div>
-                </div>
-                
-                <!-- Project 3 -->
-                <div class="card-hover bg-cyber-gray rounded-xl p-6 border border-cyber-blue/20">
-                    <div class="mb-6">
-                        <div class="w-full h-48 bg-gradient-to-br from-green-500/20 to-blue-500/20 rounded-lg overflow-hidden relative group cursor-pointer view-project-area" data-project="project3">
-                            <img src="assets/Projects/Kalkulator_Statis.png" alt="Matrix Calculator Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-green-500/20 to-blue-500/20" style="display: none;">
-                                <i class="fas fa-city text-6xl text-green-500"></i>
-                            </div>
-                            <div class="absolute inset-0 bg-cyber-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                <div class="text-center">
-                                    <i class="fas fa-search-plus text-3xl text-white mb-2"></i>
-                                    <p class="text-white font-bold">View Project</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-cyber-blue">Matrix Calculator - Static Web App</h3>
-                    <p class="text-gray-300 mb-4">
-                        A lightweight static web matrix calculator built with HTML, CSS, and vanilla JavaScript, supporting eigenvalues/eigenvectors, several matrix decompositions (LU, Cholesky, Doolittle, Crout), and a clean, responsive UI for quick numerical exploration.
-                    </p>
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="px-3 py-1 bg-green-500/20 text-green-500 rounded-full text-sm">HTML5/CSS3</span>
-                        <span class="px-3 py-1 bg-green-500/20 text-green-500 rounded-full text-sm">JavaScript (Vanilla) + math.js</span>
-                        <span class="px-3 py-1 bg-green-500/20 text-green-500 rounded-full text-sm">Github Pages</span>
-                    </div>
-                    <div class="flex gap-4">
-                        <button class="view-project-btn flex-1 py-2 bg-green-500 text-white rounded-lg font-bold hover:bg-green-500/80 transition-colors" data-project="project3">
-                            <i class="fas fa-eye mr-2"></i>View
-                        </button>
-                        <a href="https://github.com/bnrpmbd/Kalkulator-Matriks" target="_blank" class="flex-1 py-2 border border-green-500 text-green-500 rounded-lg font-bold hover:bg-green-500 hover:text-white transition-colors text-center">
-                            <i class="fab fa-github mr-2"></i>Code
-                        </a>
-                    </div>
+
+                <div class="flex flex-wrap gap-2" id="project-filters">
+                    <button class="filter-btn active" data-filter="all">All Projects (17)</button>
+                    <button class="filter-btn" data-filter="network">Network &amp; Security</button>
+                    <button class="filter-btn" data-filter="web">Full-Stack Web</button>
+                    <button class="filter-btn" data-filter="software">Mobile &amp; Software</button>
+                    <button class="filter-btn" data-filter="ai-embedded">Robotics &amp; Embedded</button>
                 </div>
             </div>
-            
-            <div class="text-center mt-12">
-                <button id="view-all-projects-btn" class="px-8 py-4 border-2 border-cyber-blue text-cyber-blue rounded-lg font-bold hover:bg-cyber-blue hover:text-cyber-dark transition-colors">
-                    View All Projects
+
+<!-- Projects Grid -->
+            <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7 [grid-auto-flow:dense]">
+                <!-- NEW PROJECT 1: Palm Oil Mill Network -->
+                <article class="project-card proj-card featured overflow-hidden flex flex-col" data-category="network">
+                    <div class="h-48 bg-stonesoft relative overflow-hidden cursor-pointer view-project-area group" data-project="project10">
+                        <img src="assets/Projects/PalmOil_Topologi.png" alt="Palm Oil Mill Enterprise Network Topology" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-zinc-900/80 backdrop-blur-xs text-teal-300 text-[11px] font-semibold tracking-wide border border-teal-400/20">NETWORK ARCHITECTURE</span>
+                        <div class="absolute inset-0 bg-zinc-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-semibold">View Gallery &amp; Architecture</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                            <span>Jun 2026</span>
+                            <span>Enterprise Networking</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-900 mb-2">Palm Oil Mill Enterprise Network &amp; Security Design</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3 flex-1">
+                            End-to-end enterprise network architecture for a palm oil mill featuring hierarchical VLAN segmentation, BGP dynamic routing, Cisco IOS IPS, perimeter firewall ACLs, and Easy VPN.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">VLAN &amp; Subnetting</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">BGP &amp; Cisco IOS IPS</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Firewall &amp; Easy VPN</span>
+                        </div>
+                        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                            <button class="view-project-btn text-sm font-semibold text-tealbrand hover:text-tealdark transition-colors" data-project="project10">
+                                View Case Study <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- NEW PROJECT 2: Dungeon & Arena Tactical Engine -->
+                <article class="project-card proj-card overflow-hidden flex flex-col" data-category="software">
+                    <div class="h-48 bg-stonesoft relative overflow-hidden cursor-pointer view-project-area group" data-project="project17">
+                        <img src="assets/Projects/Dungeon_01_CLI_Demo.png" alt="Dungeon and Arena Tactical Engine CLI Demo" class="w-full h-full object-cover object-left-top group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-zinc-900/80 backdrop-blur-xs text-amber-300 text-[11px] font-semibold tracking-wide">JAVA OOP ENGINE</span>
+                        <div class="absolute inset-0 bg-zinc-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-semibold">View Gallery &amp; Details</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                            <span>Dec 2026</span>
+                            <span>Software Engineering</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-900 mb-2">Dungeon &amp; Arena Tactical Engine</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3 flex-1">
+                            Modular turn-based tactical combat simulation engine built with Java OOP featuring action undo mechanics, status effects, reflection-based skill loading, loot sorting, and 52 verified JUnit 5 tests.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Java OOP</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">JUnit 5 (52 Tests)</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Maven</span>
+                        </div>
+                        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                            <button class="view-project-btn text-sm font-semibold text-tealbrand hover:text-tealdark transition-colors" data-project="project17">
+                                View Details <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- NEW PROJECT 3: Online Sales Consulting (OSC) -->
+                <article class="project-card proj-card overflow-hidden flex flex-col" data-category="web">
+                    <div class="h-48 bg-stonesoft relative overflow-hidden cursor-pointer view-project-area group" data-project="project11">
+                        <img src="assets/Projects/OSC_01_Dashboard.png" alt="Online Sales Consulting OSC Dashboard" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-zinc-900/80 backdrop-blur-xs text-teal-200 text-[11px] font-semibold tracking-wide">INTERNSHIP • ENTERPRISE WEB</span>
+                        <div class="absolute inset-0 bg-zinc-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-semibold">View Gallery &amp; Details</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                            <span>Apr 2026</span>
+                            <span>PT DES Teknologi Informasi</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-900 mb-2">Online Sales Consulting (OSC) Management System</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3 flex-1">
+                            Full-stack consultation scheduling system featuring automated D-1 email reminders, Minutes of Meeting (MOM) PDF document generation, role-based access control (RBAC), and Google reCAPTCHA v3.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Laravel</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Filament PHP</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">MySQL</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">reCAPTCHA v3</span>
+                        </div>
+                        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                            <button class="view-project-btn text-sm font-semibold text-tealbrand hover:text-tealdark transition-colors" data-project="project11">
+                                View Details <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- NEW PROJECT 4: Trinode Solutions -->
+                <article class="project-card proj-card overflow-hidden flex flex-col" data-category="web">
+                    <div class="h-48 bg-stonesoft relative overflow-hidden cursor-pointer view-project-area group" data-project="project12">
+                        <img src="assets/Projects/Trinode_01_Hero.png" alt="Trinode Solutions Digital Agency Platform" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-zinc-900/80 backdrop-blur-xs text-white text-[11px] font-semibold tracking-wide">FULL-STACK PLATFORM</span>
+                        <div class="absolute inset-0 bg-zinc-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-semibold">View Gallery &amp; Details</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                            <span>Dec 2025</span>
+                            <span>Digital Agency</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-900 mb-2">Trinode Solutions — Digital Agency Platform</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3 flex-1">
+                            Full-stack digital agency platform built with Next.js 14 App Router and SSR for optimal SEO performance, integrated with Supabase (PostgreSQL) and Vercel CI/CD.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Next.js 14</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">TypeScript</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Supabase</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Vercel</span>
+                        </div>
+                        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                            <button class="view-project-btn text-sm font-semibold text-tealbrand hover:text-tealdark transition-colors" data-project="project12">
+                                View Details <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- NEW PROJECT 5: CatatIn Android Productivity App -->
+                <article class="project-card proj-card overflow-hidden flex flex-col" data-category="software">
+                    <div class="h-48 bg-stonesoft relative overflow-hidden cursor-pointer view-project-area group" data-project="project18">
+                        <img src="assets/Projects/CatatIn_02_Beranda.jpeg" alt="CatatIn Android Productivity Mobile App" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-zinc-900/80 backdrop-blur-xs text-emerald-300 text-[11px] font-semibold tracking-wide">ANDROID MOBILE APP</span>
+                        <div class="absolute inset-0 bg-zinc-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-semibold">View Gallery &amp; Details</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                            <span>Dec 2025</span>
+                            <span>Android Application</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-900 mb-2">CatatIn — Personal Productivity &amp; Finance App</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3 flex-1">
+                            All-in-one Android productivity application combining daily notes, scheduled To-Do lists &amp; agendas, and personal income/expense tracking powered by SQLite.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Android (Java)</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">SQLite</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Finance Tracker</span>
+                        </div>
+                        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                            <button class="view-project-btn text-sm font-semibold text-tealbrand hover:text-tealdark transition-colors" data-project="project18">
+                                View Details <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- NEW PROJECT 6: Toko Kita E-Commerce -->
+                <article class="project-card proj-card overflow-hidden flex flex-col" data-category="web">
+                    <div class="h-48 bg-stonesoft relative overflow-hidden cursor-pointer view-project-area group" data-project="project13">
+                        <img src="assets/Projects/TokoKita_01_Products.png" alt="Toko Kita E-Commerce Management System" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-zinc-900/80 backdrop-blur-xs text-amber-200 text-[11px] font-semibold tracking-wide">E-COMMERCE MVC</span>
+                        <div class="absolute inset-0 bg-zinc-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-semibold">View Gallery &amp; Details</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                            <span>Dec 2025</span>
+                            <span>Web Application</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-900 mb-2">Toko Kita — E-Commerce Management System</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3 flex-1">
+                            MVC-architected online store management application featuring secure user authentication, server-side validation, and Eloquent ORM CRUD operations for product catalog management.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Laravel</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">PHP</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">MySQL</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">MVC</span>
+                        </div>
+                        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                            <button class="view-project-btn text-sm font-semibold text-tealbrand hover:text-tealdark transition-colors" data-project="project13">
+                                View Details <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- NEW PROJECT 7: Game Store Platform -->
+                <article class="project-card proj-card overflow-hidden flex flex-col" data-category="web">
+                    <div class="h-48 bg-stonesoft relative overflow-hidden cursor-pointer view-project-area group" data-project="project15">
+                        <img src="assets/Projects/GameStore_01_Hero_Carousel.png" alt="Game Store Platform Web Front-End" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-zinc-900/80 backdrop-blur-xs text-sky-200 text-[11px] font-semibold tracking-wide">FRONT-END SPA</span>
+                        <div class="absolute inset-0 bg-zinc-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-semibold">View Gallery &amp; Details</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                            <span>Dec 2025</span>
+                            <span>Front-End Web App</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-900 mb-2">Game Store Platform — Web Front-End</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3 flex-1">
+                            Single Page Application (SPA) for an interactive game store catalog built with React.js, utilizing reusable component-based architecture and reactive state management.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">React.js</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">JavaScript (ES6+)</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">CSS</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Responsive Design</span>
+                        </div>
+                        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                            <button class="view-project-btn text-sm font-semibold text-tealbrand hover:text-tealdark transition-colors" data-project="project15">
+                                View Details <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- NEW PROJECT 8: Fashion E-Commerce Landing Page -->
+                <article class="project-card proj-card overflow-hidden flex flex-col" data-category="web">
+                    <div class="h-48 bg-stonesoft relative overflow-hidden cursor-pointer view-project-area group" data-project="project16">
+                        <img src="assets/Projects/Fashion_01_Desktop_Light.png" alt="Fashion E-Commerce Landing Page" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-zinc-900/80 backdrop-blur-xs text-rose-200 text-[11px] font-semibold tracking-wide">UI IMPLEMENTATION</span>
+                        <div class="absolute inset-0 bg-zinc-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-semibold">View Gallery &amp; UI</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                            <span>Dec 2025</span>
+                            <span>UI Implementation</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-900 mb-2">Fashion E-Commerce Landing Page</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3 flex-1">
+                            Modern fashion e-commerce interface built with Tailwind CSS using a utility-first, mobile-first approach with full Light and Dark Mode support across desktop, tablet, and mobile.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Tailwind CSS</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">HTML</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Dark Mode</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Responsive Grid</span>
+                        </div>
+                        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                            <button class="view-project-btn text-sm font-semibold text-tealbrand hover:text-tealdark transition-colors" data-project="project16">
+                                View Details <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- EXISTING PROJECT 1: Form Laporan Anomali -->
+                <article class="project-card proj-card overflow-hidden flex flex-col" data-category="web">
+                    <div class="h-48 bg-stonesoft relative overflow-hidden cursor-pointer view-project-area group" data-project="project1">
+                        <img src="assets/Projects/Form_Laporan_Anomali.png" alt="Website Form Laporan Anomali" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-zinc-900/80 backdrop-blur-xs text-emerald-200 text-[11px] font-semibold tracking-wide">SERVERLESS WEB APP</span>
+                        <div class="absolute inset-0 bg-zinc-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-semibold">View Gallery &amp; Details</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                            <span>Jul 2025</span>
+                            <span>Serverless Web App</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-900 mb-2">Website Form Laporan Anomali</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3 flex-1">
+                            Browser-based operational anomaly reporting web app powered by Google Apps Script with input validation, automated timestamps, and live synchronization to Google Sheets.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Google Apps Script</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">JavaScript</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Google Sheets</span>
+                        </div>
+                        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                            <button class="view-project-btn text-sm font-semibold text-tealbrand hover:text-tealdark transition-colors" data-project="project1">
+                                View Details <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- EXISTING PROJECT 9: YOLOv12 Object Detection in ROS2 -->
+                <article class="project-card proj-card overflow-hidden flex flex-col" data-category="ai-embedded">
+                    <div class="h-48 bg-stonesoft relative overflow-hidden cursor-pointer view-project-area group" data-project="project9">
+                        <img src="assets/Projects/YOLOv12.jpg" alt="YOLOv12 Object Detection in ROS2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-zinc-900/80 backdrop-blur-xs text-sky-200 text-[11px] font-semibold tracking-wide">ROBOTICS VISION • YOLOv12</span>
+                        <div class="absolute inset-0 bg-zinc-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-semibold">View Demo &amp; Video</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                            <span>2025</span>
+                            <span>Robotics Vision</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-900 mb-2">YOLOv12 Object Detection in ROS2</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3 flex-1">
+                            ROS2-integrated YOLOv12 object detection node performing real-time inference and publishing annotated frames over sensor_msgs/Image topics for autonomous robot navigation.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">ROS2 / rclpy</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">YOLOv12</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">OpenCV</span>
+                        </div>
+                        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                            <button class="view-project-btn text-sm font-semibold text-tealbrand hover:text-tealdark transition-colors" data-project="project9">
+                                View Details <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- EXISTING PROJECT 8: YOLOv5 Object Detection in ROS2 -->
+                <article class="project-card proj-card overflow-hidden flex flex-col" data-category="ai-embedded">
+                    <div class="h-48 bg-stonesoft relative overflow-hidden cursor-pointer view-project-area group" data-project="project8">
+                        <img src="assets/Projects/YOLOv5.jpg" alt="YOLOv5 Object Detection in ROS2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-zinc-900/80 backdrop-blur-xs text-sky-200 text-[11px] font-semibold tracking-wide">ROBOTICS VISION • YOLOv5</span>
+                        <div class="absolute inset-0 bg-zinc-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-semibold">View Demo &amp; Video</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                            <span>2024 – 2025</span>
+                            <span>Robotics Vision</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-900 mb-2">YOLOv5 Object Detection in ROS2</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3 flex-1">
+                            Real-time object detection pipeline powered by YOLOv5 and PyTorch on ROS2 with a modular publisher-detector architecture and live FPS telemetry.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">ROS2</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">YOLOv5 / PyTorch</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">CvBridge</span>
+                        </div>
+                        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                            <button class="view-project-btn text-sm font-semibold text-tealbrand hover:text-tealdark transition-colors" data-project="project8">
+                                View Details <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- EXISTING PROJECT 3: Matrix Calculator - Static Web App -->
+                <article class="project-card proj-card overflow-hidden flex flex-col" data-category="web">
+                    <div class="h-48 bg-stonesoft relative overflow-hidden cursor-pointer view-project-area group" data-project="project3">
+                        <img src="assets/Projects/Kalkulator_Statis.png" alt="Matrix Calculator Static Web App" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-zinc-900/80 backdrop-blur-xs text-indigo-200 text-[11px] font-semibold tracking-wide">NUMERICAL WEB APP</span>
+                        <div class="absolute inset-0 bg-zinc-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-semibold">View Gallery &amp; Details</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                            <span>Aug 2025</span>
+                            <span>Numerical Web App</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-900 mb-2">Matrix Calculator — Static Web App</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3 flex-1">
+                            Static web-based matrix calculator powered by math.js for computing eigenvalues, eigenvectors, diagonalization, and LU, Cholesky, Doolittle, and Crout decompositions.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">JavaScript</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">math.js</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">GitHub Pages</span>
+                        </div>
+                        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                            <button class="view-project-btn text-sm font-semibold text-tealbrand hover:text-tealdark transition-colors" data-project="project3">
+                                View Details <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- EXISTING PROJECT 4: Streamlit Matrix Calculator -->
+                <article class="project-card proj-card overflow-hidden flex flex-col" data-category="web">
+                    <div class="h-48 bg-stonesoft relative overflow-hidden cursor-pointer view-project-area group" data-project="project4">
+                        <img src="assets/Projects/Kalkulator_Python.png" alt="Streamlit Matrix Calculator" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-zinc-900/80 backdrop-blur-xs text-amber-200 text-[11px] font-semibold tracking-wide">PYTHON WEB APP</span>
+                        <div class="absolute inset-0 bg-zinc-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-semibold">View Gallery &amp; Details</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                            <span>2025</span>
+                            <span>Python Web App</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-900 mb-2">Streamlit Matrix Calculator</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3 flex-1">
+                            Interactive matrix analysis web app built with Python, Streamlit, NumPy, and SciPy featuring factorization verification and automatic numerical stability preprocessing.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Python</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Streamlit</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">NumPy / SciPy</span>
+                        </div>
+                        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                            <button class="view-project-btn text-sm font-semibold text-tealbrand hover:text-tealdark transition-colors" data-project="project4">
+                                View Details <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- EXISTING PROJECT 6: Automatic Hand Dryer Simulation -->
+                <article class="project-card proj-card overflow-hidden flex flex-col" data-category="ai-embedded">
+                    <div class="h-48 bg-stonesoft relative overflow-hidden cursor-pointer view-project-area group" data-project="project6">
+                        <img src="assets/Projects/Rangkaian_HandDryer.png" alt="Automatic Hand Dryer Simulation" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-zinc-900/80 backdrop-blur-xs text-purple-200 text-[11px] font-semibold tracking-wide">EMBEDDED SIMULATION</span>
+                        <div class="absolute inset-0 bg-zinc-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-semibold">View Schematic &amp; Code</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                            <span>2025</span>
+                            <span>Microcontroller Simulation</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-900 mb-2">Automatic Hand Dryer Simulation</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3 flex-1">
+                            Touchless automatic hand dryer simulation powered by AT89C51 microcontroller (.a51 assembly) and Proteus with infrared sensing, relay motor control, and safety runtime limits.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Proteus 8</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">8051 Assembly</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Embedded</span>
+                        </div>
+                        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                            <button class="view-project-btn text-sm font-semibold text-tealbrand hover:text-tealdark transition-colors" data-project="project6">
+                                View Details <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- EXISTING PROJECT 7: Automatic Parking System Simulation -->
+                <article class="project-card proj-card overflow-hidden flex flex-col" data-category="ai-embedded">
+                    <div class="h-48 bg-stonesoft relative overflow-hidden cursor-pointer view-project-area group" data-project="project7">
+                        <img src="assets/Projects/Rangkaian_ParkirOtomatis.png" alt="Automatic Parking System Simulation" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-zinc-900/80 backdrop-blur-xs text-purple-200 text-[11px] font-semibold tracking-wide">EMBEDDED SIMULATION</span>
+                        <div class="absolute inset-0 bg-zinc-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-semibold">View Schematic &amp; Code</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                            <span>2025</span>
+                            <span>Microcontroller Simulation</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-900 mb-2">Automatic Parking System Simulation</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3 flex-1">
+                            Automated parking system simulation using 8051 assembly and Proteus featuring vehicle detection, PWM barrier servo actuation, and 7-segment occupancy counting.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Proteus 8</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">8051 Assembly</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">PWM &amp; Interrupt</span>
+                        </div>
+                        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                            <button class="view-project-btn text-sm font-semibold text-tealbrand hover:text-tealdark transition-colors" data-project="project7">
+                                View Details <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- EXISTING PROJECT 2: Portfolio Website (v1) -->
+                <article class="project-card proj-card overflow-hidden flex flex-col" data-category="web">
+                    <div class="h-48 bg-stonesoft relative overflow-hidden cursor-pointer view-project-area group" data-project="project2">
+                        <img src="assets/Projects/Website_Portofolio.png" alt="Portfolio Website v1" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-zinc-900/80 backdrop-blur-xs text-zinc-200 text-[11px] font-semibold tracking-wide">PORTFOLIO ARCHIVE • V1</span>
+                        <div class="absolute inset-0 bg-zinc-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-semibold">View Gallery &amp; Details</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                            <span>2025</span>
+                            <span>Web Archive</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-900 mb-2">Portfolio Website (Cyber Theme v1)</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3 flex-1">
+                            First full iteration of my personal portfolio website featuring a futuristic theme, particle canvas, scroll animations, project gallery modals, and Google Sheets contact integration.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">HTML5 / CSS3</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Tailwind CSS</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Vanilla JS</span>
+                        </div>
+                        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                            <button class="view-project-btn text-sm font-semibold text-tealbrand hover:text-tealdark transition-colors" data-project="project2">
+                                View Details <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- EXISTING PROJECT 5: Portfolio Website (Beta) -->
+                <article class="project-card proj-card overflow-hidden flex flex-col" data-category="web">
+                    <div class="h-48 bg-stonesoft relative overflow-hidden cursor-pointer view-project-area group" data-project="project5">
+                        <img src="assets/Projects/Portfolio_Website(Beta).png" alt="Portfolio Website Beta" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-zinc-900/80 backdrop-blur-xs text-zinc-200 text-[11px] font-semibold tracking-wide">PORTFOLIO ARCHIVE • BETA</span>
+                        <div class="absolute inset-0 bg-zinc-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-semibold">View Gallery &amp; Details</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+                            <span>2024</span>
+                            <span>Web Archive</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-900 mb-2">Portfolio Website (Beta)</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3 flex-1">
+                            Initial static personal portfolio website built with Bootstrap 5, AOS, and GSAP TextPlugin as an early exploration into responsive front-end engineering.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">Bootstrap 5</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">AOS / GSAP</span>
+                            <span class="px-2.5 py-0.5 bg-stonesoft text-zinc-700 rounded text-xs">JavaScript</span>
+                        </div>
+                        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                            <button class="view-project-btn text-sm font-semibold text-tealbrand hover:text-tealdark transition-colors" data-project="project5">
+                                View Details <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div id="projects-more" class="mt-12 justify-center">
+                <button type="button" id="toggle-projects" aria-expanded="false" class="btn-primary">Show all projects</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Honors Section -->
+    <section id="certifications" class="py-24 md:py-32 px-6 bg-slatesoft">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+                <div class="max-w-2xl">
+                    <h2 class="section-title">Certifications &amp; honors</h2>
+                    <p class="text-ink/70 mt-5 leading-relaxed">Industry competency certifications in computer networking, cybersecurity, and cloud computing, alongside national competition achievements.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="inline-flex rounded-full bg-white/70 p-1" id="cert-filter-group">
+                        <button type="button" data-cert-filter="all" class="cert-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-tealbrand text-white transition-all">
+                            All (9)
+                        </button>
+                        <button type="button" data-cert-filter="certification" class="cert-filter-btn px-4 py-2 rounded-full text-sm font-semibold text-ink/65 hover:text-ink transition-all">
+                            Certifications (6)
+                        </button>
+                        <button type="button" data-cert-filter="honor" class="cert-filter-btn px-4 py-2 rounded-full text-sm font-semibold text-ink/65 hover:text-ink transition-all">
+                            Honors (3)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+<!-- Horizontal Carousel Track -->
+            <div class="relative flex items-center gap-3 sm:gap-4">
+                <button type="button" id="cert-prev-btn" aria-label="Previous slide" class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-ink shadow-sm border border-ink/10 hover:bg-tealbrand hover:text-white flex items-center justify-center transition-colors disabled:opacity-40 disabled:pointer-events-none">
+                    <i class="fas fa-chevron-left text-xs"></i>
+                </button>
+                <div class="min-w-0 flex-1">
+                <div id="cert-slider-track" class="cert-slider-track flex flex-nowrap overflow-x-auto gap-5">
+                    <!-- Slide 1 -->
+                    <div data-cert-type="certification" class="cert-slide-card cert-card cert-huawei">
+                        <div class="cert-top">
+                            <span class="cert-icon"><i class="fas fa-certificate"></i></span>
+                            <div class="cert-meta"><span class="cert-kind">Certification</span><span class="cert-date">Jun 2026</span></div>
+                        </div>
+                        <div class="cert-body">
+                            <p class="cert-issuer">Huawei ICT Academy</p>
+                            <h3>HCIA-Cloud Service V3.5 Course</h3>
+                            <p class="cert-desc">Cloud computing architecture, cloud infrastructure, and enterprise cloud services.</p>
+                        </div>
+                        <div class="cert-foot"><span>Credential ID</span><span class="font-mono">20260627000030</span></div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div data-cert-type="certification" class="cert-slide-card cert-card cert-cisco">
+                        <div class="cert-top">
+                            <span class="cert-icon"><i class="fas fa-shield-halved"></i></span>
+                            <div class="cert-meta"><span class="cert-kind">Certification</span><span class="cert-date">May 2026</span></div>
+                        </div>
+                        <div class="cert-body">
+                            <p class="cert-issuer">Cisco Networking Academy</p>
+                            <h3>Network Security</h3>
+                            <p class="cert-desc">Intrusion Prevention Systems (IPS), Site-to-Site IPsec VPN, firewall defense, and threat mitigation.</p>
+                        </div>
+                        <div class="cert-foot"><span>Focus Area</span><span class="">IPS &amp; IPsec VPN</span></div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div data-cert-type="certification" class="cert-slide-card cert-card cert-cisco">
+                        <div class="cert-top">
+                            <span class="cert-icon"><i class="fas fa-network-wired"></i></span>
+                            <div class="cert-meta"><span class="cert-kind">Certification</span><span class="cert-date">May 2026</span></div>
+                        </div>
+                        <div class="cert-body">
+                            <p class="cert-issuer">Cisco Networking Academy</p>
+                            <h3>CCNA: Switching, Routing, and Wireless Essentials</h3>
+                            <p class="cert-desc">Enterprise switching, VLANs, inter-VLAN routing, High Availability (HA), and wireless LANs.</p>
+                        </div>
+                        <div class="cert-foot"><span>Focus Area</span><span class="">Enterprise Routing &amp; HA</span></div>
+                    </div>
+
+                    <!-- Slide 4 -->
+                    <div data-cert-type="certification" class="cert-slide-card cert-card cert-huawei">
+                        <div class="cert-top">
+                            <span class="cert-icon"><i class="fas fa-lock"></i></span>
+                            <div class="cert-meta"><span class="cert-kind">Certification</span><span class="cert-date">Apr 2026</span></div>
+                        </div>
+                        <div class="cert-body">
+                            <p class="cert-issuer">Huawei ICT Academy</p>
+                            <h3>HCIA-Security V4.0 Course</h3>
+                            <p class="cert-desc">Network security architecture, firewalls, cryptography (DES/AES), and perimeter defense mechanisms.</p>
+                        </div>
+                        <div class="cert-foot"><span>Credential ID</span><span class="font-mono">EBG20260410020605</span></div>
+                    </div>
+
+                    <!-- Slide 5 -->
+                    <div data-cert-type="certification" class="cert-slide-card cert-card cert-cisco">
+                        <div class="cert-top">
+                            <span class="cert-icon"><i class="fas fa-user-shield"></i></span>
+                            <div class="cert-meta"><span class="cert-kind">Certification</span><span class="cert-date">Mar 2026</span></div>
+                        </div>
+                        <div class="cert-body">
+                            <p class="cert-issuer">Cisco Networking Academy</p>
+                            <h3>Introduction to Cybersecurity</h3>
+                            <p class="cert-desc">Cybersecurity best practices, threat landscapes, network vulnerabilities, and mitigation.</p>
+                        </div>
+                        <div class="cert-foot"><span>Focus Area</span><span class="">Threat Landscape &amp; Defense</span></div>
+                    </div>
+
+                    <!-- Slide 6 -->
+                    <div data-cert-type="certification" class="cert-slide-card cert-card cert-huawei">
+                        <div class="cert-top">
+                            <span class="cert-icon"><i class="fas fa-database"></i></span>
+                            <div class="cert-meta"><span class="cert-kind">Certification</span><span class="cert-date">Jun 2025</span></div>
+                        </div>
+                        <div class="cert-body">
+                            <p class="cert-issuer">Huawei</p>
+                            <h3>HCIA-openGauss V1.0 Course</h3>
+                            <p class="cert-desc">Enterprise relational database management system (DBMS) administration and SQL operations.</p>
+                        </div>
+                        <div class="cert-foot"><span>Credential ID</span><span class="font-mono">20250621000027</span></div>
+                    </div>
+
+                    <!-- Slide 7 -->
+                    <div data-cert-type="honor" class="cert-slide-card cert-card ">
+                        <div class="cert-top">
+                            <span class="cert-icon"><i class="fas fa-trophy"></i></span>
+                            <div class="cert-meta"><span class="cert-kind">Honor</span><span class="cert-date">Jul 2024</span></div>
+                        </div>
+                        <div class="cert-body">
+                            <p class="cert-issuer">Kemendikbudristek (UMS)</p>
+                            <h3>National Top 8 Finalist — KRI (KRSBI-H)</h3>
+                            <p class="cert-desc">National Top 8 Finalist in the Indonesian Robot Contest (KRI) Humanoid Soccer Robot division with URDC EWS Bascorro Team.</p>
+                        </div>
+                        <div class="cert-foot"><span>Achievement</span><span class="">National Finalist</span></div>
+                    </div>
+
+                    <!-- Slide 8 -->
+                    <div data-cert-type="honor" class="cert-slide-card cert-card ">
+                        <div class="cert-top">
+                            <span class="cert-icon"><i class="fas fa-award"></i></span>
+                            <div class="cert-meta"><span class="cert-kind">Competition</span><span class="cert-date">2024 – 2025</span></div>
+                        </div>
+                        <div class="cert-body">
+                            <p class="cert-issuer">Kemendiktisaintek</p>
+                            <h3>GEMASTIK XVII &amp; XVIII Participant</h3>
+                            <p class="cert-desc">Participant in the National Student ICT Competition in Smart City (2025) and Competitive Programming (2024) divisions.</p>
+                        </div>
+                        <div class="cert-foot"><span>Division</span><span class="">Smart City &amp; CP</span></div>
+                    </div>
+
+                    <!-- Slide 9 -->
+                    <div data-cert-type="honor" class="cert-slide-card cert-card ">
+                        <div class="cert-top">
+                            <span class="cert-icon"><i class="fas fa-medal"></i></span>
+                            <div class="cert-meta"><span class="cert-kind">Honor</span><span class="cert-date">Sep 2024</span></div>
+                        </div>
+                        <div class="cert-body">
+                            <p class="cert-issuer">Universitas Airlangga</p>
+                            <h3>Semifinalist — Airlangga Business Forum</h3>
+                            <p class="cert-desc">Semifinalist in the national business planning competition at Airlangga Business Forum (ABF).</p>
+                        </div>
+                        <div class="cert-foot"><span>Achievement</span><span class="">National Semifinalist</span></div>
+                    </div>
+                </div>
+
+                </div>
+                <button type="button" id="cert-next-btn" aria-label="Next slide" class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-ink shadow-sm border border-ink/10 hover:bg-tealbrand hover:text-white flex items-center justify-center transition-colors disabled:opacity-40 disabled:pointer-events-none">
+                    <i class="fas fa-chevron-right text-xs"></i>
                 </button>
             </div>
-            
-            <!-- Hidden Projects Section -->
-            <div id="additional-projects" class="hidden mt-16">
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Project 4 -->
-                    <div class="card-hover bg-cyber-gray rounded-xl p-6 border border-cyber-blue/20">
-                        <div class="mb-6">
-                            <div class="w-full h-48 bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-lg overflow-hidden relative group cursor-pointer view-project-area" data-project="project4">
-                                <img src="assets/Projects/Kalkulator_Python.png" alt="Streamlit Matrix Calculator" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-orange-500/20 to-red-500/20" style="display: none;">
-                                    <i class="fas fa-robot text-6xl text-orange-500"></i>
-                                </div>
-                                <div class="absolute inset-0 bg-cyber-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                    <div class="text-center">
-                                        <i class="fas fa-search-plus text-3xl text-white mb-2"></i>
-                                        <p class="text-white font-bold">View Project</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-cyber-blue">Streamlit Matrix Calculator</h3>
-                        <p class="text-gray-300 mb-4">
-                            A responsive Streamlit app for matrix analysis (eigenvalues/vectors, diagonalization, LU, Cholesky, Doolittle, Crout) built with Python, NumPy, and SciPy — ideal for quick interactive exploration and teaching/demo purposes.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-3 py-1 bg-orange-500/20 text-orange-500 rounded-full text-sm">Python/Streamlit</span>
-                            <span class="px-3 py-1 bg-orange-500/20 text-orange-500 rounded-full text-sm">NumPy/SciPy</span>
-                            <span class="px-3 py-1 bg-orange-500/20 text-orange-500 rounded-full text-sm">Plain-text matrix I/O</span>
-                        </div>
-                        <div class="flex gap-4">
-                            <button class="view-project-btn flex-1 py-2 bg-orange-500 text-white rounded-lg font-bold hover:bg-orange-500/80 transition-colors" data-project="project4">
-                                <i class="fas fa-eye mr-2"></i>View
-                            </button>
-                            <a href="https://github.com/bnrpmbd/Streamlit-KalkulatorMatriks" target="_blank" class="flex-1 py-2 border border-orange-500 text-orange-500 rounded-lg font-bold hover:bg-orange-500 hover:text-white transition-colors text-center">
-                                <i class="fab fa-github mr-2"></i>Code
-                            </a>
-                        </div>
-                    </div>
-                    
-                    <!-- Project 5 -->
-                    <div class="card-hover bg-cyber-gray rounded-xl p-6 border border-cyber-blue/20">
-                        <div class="mb-6">
-                            <div class="w-full h-48 bg-gradient-to-br from-yellow-500/20 to-amber-500/20 rounded-lg overflow-hidden relative group cursor-pointer view-project-area" data-project="project5">
-                                <img src="assets/Projects/Portfolio_Website(Beta).png" alt="Portfolio Website (Beta)" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-yellow-500/20 to-amber-500/20" style="display: none;">
-                                    <i class="fas fa-microchip text-6xl text-yellow-500"></i>
-                                </div>
-                                <div class="absolute inset-0 bg-cyber-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                    <div class="text-center">
-                                        <i class="fas fa-search-plus text-3xl text-white mb-2"></i>
-                                        <p class="text-white font-bold">View Project</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-cyber-blue">Portfolio Website (Beta)</h3>
-                        <p class="text-gray-300 mb-4">
-                            A responsive static portfolio website (Portfolio Website — Beta) built as a hands-on exercise while learning HTML and CSS; it showcases a Jumbotron, About, Projects, and Contact sections with Bootstrap-based layout and lightweight JS animations.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-3 py-1 bg-yellow-500/20 text-yellow-500 rounded-full text-sm">HTML5/CSS3</span>
-                            <span class="px-3 py-1 bg-yellow-500/20 text-yellow-500 rounded-full text-sm">Bootstrap 5</span>
-                            <span class="px-3 py-1 bg-yellow-500/20 text-yellow-500 rounded-full text-sm">JavaScript (Vanilla)</span>
-                            <span class="px-3 py-1 bg-yellow-500/20 text-yellow-500 rounded-full text-sm">AOS/GSAP (Text Plugin)</span>
-                        </div>
-                        <div class="flex gap-4">
-                            <button class="view-project-btn flex-1 py-2 bg-yellow-500 text-cyber-dark rounded-lg font-bold hover:bg-yellow-500/80 transition-colors" data-project="project5">
-                                <i class="fas fa-eye mr-2"></i>View
-                            </button>
-                            <a href="https://github.com/bnrpmbd/Portfolio-Website-Beta" target="_blank" class="flex-1 py-2 border border-yellow-500 text-yellow-500 rounded-lg font-bold hover:bg-yellow-500 hover:text-cyber-dark transition-colors text-center">
-                                <i class="fab fa-github mr-2"></i>Code
-                            </a>
-                        </div>
-                    </div>
-                    
-                    <!-- Project 6 -->
-                    <div class="card-hover bg-cyber-gray rounded-xl p-6 border border-cyber-blue/20">
-                        <div class="mb-6">
-                            <div class="w-full h-48 bg-gradient-to-br from-pink-500/20 to-rose-500/20 rounded-lg overflow-hidden relative group cursor-pointer view-project-area" data-project="project6">
-                                <img src="assets/Projects/Rangkaian_HandDryer.png" alt="Automatic Hand Dryer Simulation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-pink-500/20 to-rose-500/20" style="display: none;">
-                                    <i class="fas fa-mobile-alt text-6xl text-pink-500"></i>
-                                </div>
-                                <div class="absolute inset-0 bg-cyber-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                    <div class="text-center">
-                                        <i class="fas fa-search-plus text-3xl text-white mb-2"></i>
-                                        <p class="text-white font-bold">View Project</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-cyber-blue">Automatic Hand Dryer Simulation</h3>
-                        <p class="text-gray-300 mb-4">
-                            An automatic hand dryer simulation for Proteus — microcontroller-driven code (assembly, .a51) controls sensor-triggered drying, motor activation, and safety/time logic for hands-free operation.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-3 py-1 bg-pink-500/20 text-pink-500 rounded-full text-sm">Proteus</span>
-                            <span class="px-3 py-1 bg-pink-500/20 text-pink-500 rounded-full text-sm">8051 (Keil .a51 assembly)</span>
-                            <span class="px-3 py-1 bg-pink-500/20 text-pink-500 rounded-full text-sm">Virtual instruments</span>
-                            <span class="px-3 py-1 bg-pink-500/20 text-pink-500 rounded-full text-sm">Basic electromechanical components</span>
-                        </div>
-                        <div class="flex gap-4">
-                            <button class="view-project-btn flex-1 py-2 bg-pink-500 text-white rounded-lg font-bold hover:bg-pink-500/80 transition-colors" data-project="project6">
-                                <i class="fas fa-eye mr-2"></i>View
-                            </button>
-                            <a href="https://github.com/bnrpmbd/Proteus-HandDryer" target="_blank" class="flex-1 py-2 border border-pink-500 text-pink-500 rounded-lg font-bold hover:bg-pink-500 hover:text-white transition-colors text-center">
-                                <i class="fab fa-github mr-2"></i>Code
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Project 7 -->
-                    <div class="card-hover bg-cyber-gray rounded-xl p-6 border border-cyber-blue/20">
-                        <div class="mb-6">
-                            <div class="w-full h-48 bg-gradient-to-br from-teal-500/20 to-cyan-500/20 rounded-lg overflow-hidden relative group cursor-pointer view-project-area" data-project="project7">
-                                <img src="assets/Projects/Rangkaian_ParkirOtomatis.png" alt="Automatic Parking System Simulation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-teal-500/20 to-cyan-500/20" style="display: none;">
-                                    <i class="fas fa-car text-6xl text-teal-500"></i>
-                                </div>
-                                <div class="absolute inset-0 bg-cyber-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                    <div class="text-center">
-                                        <i class="fas fa-search-plus text-3xl text-white mb-2"></i>
-                                        <p class="text-white font-bold">View Project</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-cyber-blue">Automatic Parking System Simulation</h3>
-                        <p class="text-gray-300 mb-4">
-                            A simulated Automatic Parking System implemented in 8051 assembly and validated in Proteus — handles vehicle detection, barrier control, occupancy counting, and user feedback for a basic contactless parking controller prototype.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-3 py-1 bg-teal-500/20 text-teal-500 rounded-full text-sm">Proteus</span>
-                            <span class="px-3 py-1 bg-teal-500/20 text-teal-500 rounded-full text-sm">8051 (Keil .a51 assembly)</span>
-                            <span class="px-3 py-1 bg-teal-500/20 text-teal-500 rounded-full text-sm">Common simulated components</span>
-                        </div>
-                        <div class="flex gap-4">
-                            <button class="view-project-btn flex-1 py-2 bg-teal-500 text-white rounded-lg font-bold hover:bg-teal-500/80 transition-colors" data-project="project7">
-                                <i class="fas fa-eye mr-2"></i>View
-                            </button>
-                            <a href="https://github.com/bnrpmbd/Proteus-ParkirOtomatis" target="_blank" class="flex-1 py-2 border border-teal-500 text-teal-500 rounded-lg font-bold hover:bg-teal-500 hover:text-white transition-colors text-center">
-                                <i class="fab fa-github mr-2"></i>Code
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Project 8 -->
-                    <div class="card-hover bg-cyber-gray rounded-xl p-6 border border-cyber-blue/20">
-                        <div class="mb-6">
-                            <div class="w-full h-48 bg-gradient-to-br from-indigo-500/20 to-violet-500/20 rounded-lg overflow-hidden relative group cursor-pointer view-project-area" data-project="project8">
-                                <img src="assets/Projects/YOLOv5.jpg" alt="YOLOv5 Object Detection in ROS2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-500/20 to-violet-500/20" style="display: none;">
-                                    <i class="fas fa-robot text-6xl text-indigo-500"></i>
-                                </div>
-                                <div class="absolute inset-0 bg-cyber-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                    <div class="text-center">
-                                        <i class="fas fa-search-plus text-3xl text-white mb-2"></i>
-                                        <p class="text-white font-bold">View Project</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-cyber-blue">YOLOv5 Object Detection in ROS2</h3>
-                        <p class="text-gray-300 mb-4">
-                            A ROS2-based YOLOv5 object detection system that captures images from a camera, runs real-time inference, and displays detected objects with bounding boxes and labels — ideal for robotics applications, research, and demonstrations.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-3 py-1 bg-indigo-500/20 text-indigo-500 rounded-full text-sm">ROS2/rclpy</span>
-                            <span class="px-3 py-1 bg-indigo-500/20 text-indigo-500 rounded-full text-sm">YOLOv5/PyTorch</span>
-                            <span class="px-3 py-1 bg-indigo-500/20 text-indigo-500 rounded-full text-sm">OpenCV/CvBridge</span>
-                            <span class="px-3 py-1 bg-indigo-500/20 text-indigo-500 rounded-full text-sm">NumPy/SciPy utilities</span>
-                        </div>
-                        <div class="flex gap-4">
-                            <button class="view-project-btn flex-1 py-2 bg-indigo-500 text-white rounded-lg font-bold hover:bg-indigo-500/80 transition-colors" data-project="project8">
-                                <i class="fas fa-eye mr-2"></i>View
-                            </button>
-                            <a href="https://github.com/bnrpmbd/YOLO-DetectionROS2" target="_blank" class="flex-1 py-2 border border-indigo-500 text-indigo-500 rounded-lg font-bold hover:bg-indigo-500 hover:text-white transition-colors text-center">
-                                <i class="fab fa-github mr-2"></i>Code
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Project 9 -->
-                    <div class="card-hover bg-cyber-gray rounded-xl p-6 border border-cyber-blue/20">
-                        <div class="mb-6">
-                            <div class="w-full h-48 bg-gradient-to-br from-emerald-500/20 to-lime-500/20 rounded-lg overflow-hidden relative group cursor-pointer view-project-area" data-project="project9">
-                                <img src="assets/Projects/YOLOv12.jpg" alt="YOLOv12 Object Detection in ROS2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-emerald-500/20 to-lime-500/20" style="display: none;">
-                                    <i class="fas fa-mobile-alt text-6xl text-emerald-500"></i>
-                                </div>
-                                <div class="absolute inset-0 bg-cyber-dark/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                    <div class="text-center">
-                                        <i class="fas fa-search-plus text-3xl text-white mb-2"></i>
-                                        <p class="text-white font-bold">View Project</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-cyber-blue">YOLOv12 Object Detection in ROS2</h3>
-                        <p class="text-gray-300 mb-4">
-                            A ROS2-integrated YOLOv12 object detection node that captures video frames, runs real-time inference with Ultralytics YOLOv12, and publishes annotated results as ROS image messages — optimized for robotics perception, research, and demos.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-500 rounded-full text-sm">ROS2/rclpy</span>
-                            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-500 rounded-full text-sm">YOLOv12/Ultralytics</span>
-                            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-500 rounded-full text-sm">OpenCV/CvBridge</span>
-                            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-500 rounded-full text-sm">NumPy/Torch (via Ultralytics)</span>
-                        </div>
-                        <div class="flex gap-4">
-                            <button class="view-project-btn flex-1 py-2 bg-emerald-500 text-white rounded-lg font-bold hover:bg-emerald-500/80 transition-colors" data-project="project9">
-                                <i class="fas fa-eye mr-2"></i>View
-                            </button>
-                            <a href="https://github.com/bnrpmbd/YOLO-DetectionROS2" target="_blank" class="flex-1 py-2 border border-emerald-500 text-emerald-500 rounded-lg font-bold hover:bg-emerald-500 hover:text-white transition-colors text-center">
-                                <i class="fab fa-github mr-2"></i>Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
+            <!-- Pagination Dots & Counter -->
+            <div class="mt-5 px-13 sm:px-15 flex items-center justify-between">
+                <div id="cert-dots" class="flex items-center gap-2"></div>
+                <p id="cert-slide-indicator" class="text-sm font-medium text-ink/60"></p>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-cyber-dark">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-4">Get In <span class="text-cyber-blue">Touch</span></h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-cyber-blue to-cyber-purple mx-auto mb-8"></div>
-                <p class="text-xl text-gray-300 max-w-2xl mx-auto">
-                    Let's collaborate and create something amazing together
-                </p>
-            </div>
-            
-            <div class="grid lg:grid-cols-2 gap-8 lg:gap-12">
-                <div class="space-y-6 lg:space-y-8">
-                    <div class="flex items-center space-x-3 lg:space-x-4 p-4 lg:p-6 bg-cyber-dark rounded-lg border border-cyber-blue/20">
-                        <div class="w-10 h-10 lg:w-12 lg:h-12 bg-cyber-blue rounded-lg flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-envelope text-cyber-dark text-lg lg:text-xl"></i>
+    <section id="contact" class="py-24 md:py-32 px-6 bg-stonebg">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-14 lg:gap-16">
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <h2 class="section-title">Let’s connect &amp; collaborate</h2>
+                        <p class="text-ink/70 mt-5 leading-relaxed">
+                            Open to internship opportunities and collaborations in computer networking, cybersecurity, and full-stack web development.
+                        </p>
+                    </div>
+
+                    <div class="space-y-5">
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-full bg-white text-tealbrand flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-ink/55">Email</p>
+                                <a href="mailto:banarpambudi.ti@gmail.com" class="text-sm font-semibold text-ink hover:text-tealbrand">banarpambudi.ti@gmail.com</a>
+                            </div>
                         </div>
-                        <div class="min-w-0 flex-1">
-                            <h3 class="font-bold text-cyber-blue">Email</h3>
-                            <p class="text-gray-300 text-sm lg:text-base break-all">banarpambudi094@gmail.com</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-full bg-white text-tealbrand flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-ink/55">Phone / WhatsApp</p>
+                                <p class="text-sm font-semibold text-ink">+62 821-7619-3344</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-full bg-white text-tealbrand flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-ink/55">Location</p>
+                                <p class="text-sm font-semibold text-ink">Semarang City, Central Java, Indonesia</p>
+                            </div>
                         </div>
                     </div>
-                    
-                    <div class="flex items-center space-x-3 lg:space-x-4 p-4 lg:p-6 bg-cyber-dark rounded-lg border border-cyber-blue/20">
-                        <div class="w-10 h-10 lg:w-12 lg:h-12 bg-cyber-purple rounded-lg flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-phone text-white text-lg lg:text-xl"></i>
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <h3 class="font-bold text-cyber-blue">Phone</h3>
-                            <p class="text-gray-300 text-sm lg:text-base">+62 821-7619-3344</p>
-                        </div>
-                    </div>
-                    
-                    <div class="flex items-center space-x-3 lg:space-x-4 p-4 lg:p-6 bg-cyber-dark rounded-lg border border-cyber-blue/20">
-                        <div class="w-10 h-10 lg:w-12 lg:h-12 bg-green-500 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-map-marker-alt text-white text-lg lg:text-xl"></i>
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <h3 class="font-bold text-cyber-blue">Location</h3>
-                            <p class="text-gray-300 text-sm lg:text-base">Kota Semarang, Jawa Tengah, Indonesia</p>
-                        </div>
-                    </div>
-                    
-                    <div class="flex space-x-4">
-                        <a href="https://github.com/bnrpmbd" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-cyber-blue rounded-lg flex items-center justify-center hover:scale-110 transition-transform" title="GitHub">
-                            <i class="fab fa-github text-cyber-dark text-xl"></i>
+
+                    <div class="flex items-center gap-3">
+                        <a href="https://github.com/bnrpmbd" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-11 h-11 rounded-full bg-white flex items-center justify-center text-ink hover:bg-tealbrand hover:text-white transition-colors">
+                            <i class="fab fa-github"></i>
                         </a>
-                        <a href="https://linkedin.com/in/banarpambudi" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center hover:scale-110 transition-transform" title="LinkedIn">
-                            <i class="fab fa-linkedin text-white text-xl"></i>
+                        <a href="https://linkedin.com/in/banarpambudi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-11 h-11 rounded-full bg-white flex items-center justify-center text-ink hover:bg-tealbrand hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
                         </a>
-                        <a href="https://instagram.com/bnr_pmbd" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center hover:scale-110 transition-transform" title="Instagram">
-                            <i class="fab fa-instagram text-white text-xl"></i>
+                        <a href="https://instagram.com/bnr_pmbd" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 rounded-full bg-white flex items-center justify-center text-ink hover:bg-tealbrand hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
                         </a>
                     </div>
                 </div>
-                
-                <form id="contact-form" class="space-y-6">
-                    <div>
-                        <input type="text" name="name" placeholder="Your Name" required class="w-full p-4 bg-cyber-dark border border-cyber-blue/20 rounded-lg focus:border-cyber-blue focus:outline-none text-white">
-                    </div>
-                    <div>
-                        <input type="email" name="email" placeholder="Your Email" required class="w-full p-4 bg-cyber-dark border border-cyber-blue/20 rounded-lg focus:border-cyber-blue focus:outline-none text-white">
-                    </div>
-                    <div>
-                        <input type="text" name="subject" placeholder="Subject" required class="w-full p-4 bg-cyber-dark border border-cyber-blue/20 rounded-lg focus:border-cyber-blue focus:outline-none text-white">
-                    </div>
-                    <div>
-                        <textarea name="message" placeholder="Your Message" rows="5" required class="w-full p-4 bg-cyber-dark border border-cyber-blue/20 rounded-lg focus:border-cyber-blue focus:outline-none text-white resize-none"></textarea>
-                    </div>
-                    <button type="submit" id="submit-btn" class="w-full py-4 bg-gradient-to-r from-cyber-blue to-cyber-purple rounded-lg font-bold hover:scale-105 transition-transform">
-                        <span id="submit-text">Send Message</span>
-                        <i id="submit-loader" class="fas fa-spinner fa-spin ml-2 hidden"></i>
-                    </button>
-                </form>
+
+                <div class="lg:col-span-7">
+                    <form id="contact-form" class="p-7 sm:p-10 rounded-[2rem] rounded-tr-[4rem] bg-white shadow-[0_24px_48px_-28px_rgba(15,76,92,0.35)] space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-sm font-semibold text-ink mb-1.5">Full name</label>
+                                <input id="name" type="text" name="name" placeholder="Your Name" required class="w-full px-4 py-3 rounded-xl bg-paper border border-tealbrand/15 text-sm text-ink focus:outline-none focus:border-tealbrand focus:ring-2 focus:ring-tealbrand/15 transition">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-semibold text-ink mb-1.5">Email address</label>
+                                <input id="email" type="email" name="email" placeholder="name@domain.com" required class="w-full px-4 py-3 rounded-xl bg-paper border border-tealbrand/15 text-sm text-ink focus:outline-none focus:border-tealbrand focus:ring-2 focus:ring-tealbrand/15 transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-semibold text-ink mb-1.5">Subject</label>
+                            <input id="subject" type="text" name="subject" placeholder="Discussion or collaboration topic" required class="w-full px-4 py-3 rounded-xl bg-paper border border-tealbrand/15 text-sm text-ink focus:outline-none focus:border-tealbrand focus:ring-2 focus:ring-tealbrand/15 transition">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-semibold text-ink mb-1.5">Message</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required class="w-full px-4 py-3 rounded-xl bg-paper border border-tealbrand/15 text-sm text-ink focus:outline-none focus:border-tealbrand focus:ring-2 focus:ring-tealbrand/15 transition resize-none"></textarea>
+                        </div>
+                        <button type="submit" id="submit-btn" class="btn-primary w-full sm:w-auto">
+                            <span id="submit-text">Send Message</span>
+                            <i id="submit-loader" class="fas fa-spinner fa-spin ml-2 hidden"></i>
+                        </button>
+                    </form>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="py-8 bg-cyber-dark border-t border-cyber-blue/20 relative">
-        <div class="absolute inset-0 bg-gradient-to-t from-cyber-purple/20 via-transparent to-cyber-dark"></div>
-        <div class="container mx-auto px-6 text-center relative z-10">
-            <p class="text-gray-400">
-                © 2025 Banar Pambudi Portfolio. Made with <span class="text-red-500">❤</span> and <span class="text-cyber-blue">JavaScript</span>
-            </p>
+    <footer class="site-footer bg-[#174652] text-white py-10 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/75">
+            <p>© 2026 Banar Pambudi. All rights reserved.</p>
+            <p>Semarang, Central Java • Electrical Engineering (Information Technology)</p>
         </div>
     </footer>
 
-    <!-- Project Detail Modal -->
-    <div id="project-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm">
-        <div class="flex items-center justify-center min-h-screen p-4">
-            <div class="bg-cyber-gray rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-cyber-blue/20">
+<!-- Project Detail Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden bg-zinc-950/60 backdrop-blur-xs overflow-y-auto">
+        <div class="min-h-screen px-4 py-10 flex items-center justify-center">
+            <div class="modal-panel bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-zinc-200 overflow-hidden">
                 <!-- Modal Header -->
-                <div class="flex justify-between items-center p-6 border-b border-cyber-blue/20">
-                    <h3 id="modal-title" class="text-2xl font-bold text-cyber-blue">Project Details</h3>
-                    <button id="close-modal" class="text-gray-400 hover:text-white transition-colors">
-                        <i class="fas fa-times text-2xl"></i>
+                <div class="flex items-center justify-between px-6 py-5 border-b border-zinc-200 bg-stonebg">
+                    <div>
+                        <p id="modal-category" class="text-xs font-semibold text-tealbrand">Project Case Study</p>
+                        <h3 id="modal-title" class="text-xl font-bold text-zinc-900 mt-0.5">Project Details</h3>
+                    </div>
+                    <button id="close-modal" aria-label="Close modal" class="w-9 h-9 rounded-full bg-white border border-zinc-200 text-zinc-500 hover:text-zinc-900 flex items-center justify-center transition-colors">
+                        <i class="fas fa-times"></i>
                     </button>
                 </div>
-                
-                <!-- Modal Content -->
-                <div class="p-6">
-                    <!-- Project Images Gallery -->
-                    <div id="project-gallery" class="mb-8">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <!-- Images will be dynamically inserted here -->
-                        </div>
+
+                <!-- Modal Body -->
+                <div class="p-6 sm:p-8 max-h-[78vh] overflow-y-auto space-y-6">
+                    <!-- Gallery (hidden if project has no screenshots yet) -->
+                    <div id="project-gallery-wrapper">
+                        <div id="project-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
                     </div>
-                    
-                    <!-- Project Description -->
-                    <div class="mb-6">
-                        <h4 class="text-xl font-bold text-cyber-blue mb-4">Project Overview</h4>
-                        <div id="project-description" class="text-gray-300 leading-relaxed space-y-4">
-                            <!-- Description will be dynamically inserted here -->
-                        </div>
+
+                    <!-- Overview -->
+                    <div>
+                        <h4 class="font-display text-base font-semibold text-ink mb-3">Overview &amp; Architecture</h4>
+                        <div id="project-description" class="text-sm text-zinc-600 leading-relaxed space-y-3"></div>
                     </div>
-                    
+
                     <!-- Tech Stack -->
-                    <div class="mb-6">
-                        <h4 class="text-xl font-bold text-cyber-blue mb-4">Technologies Used</h4>
-                        <div id="project-tech-stack" class="flex flex-wrap gap-2">
-                            <!-- Tech stack will be dynamically inserted here -->
-                        </div>
+                    <div>
+                        <h4 class="font-display text-base font-semibold text-ink mb-3">Technologies &amp; Protocols</h4>
+                        <div id="project-tech-stack" class="flex flex-wrap gap-2"></div>
                     </div>
-                    
-                    <!-- Features -->
-                    <div class="mb-6">
-                        <h4 class="text-xl font-bold text-cyber-blue mb-4">Key Features</h4>
-                        <ul id="project-features" class="text-gray-300 space-y-2">
-                            <!-- Features will be dynamically inserted here -->
-                        </ul>
+
+                    <!-- Key Features -->
+                    <div>
+                        <h4 class="font-display text-base font-semibold text-ink mb-3">Key Highlights</h4>
+                        <ul id="project-features" class="text-sm text-zinc-600 space-y-2"></ul>
                     </div>
-                    
-                    <!-- Close Button -->
-                    <div class="flex justify-center">
-                        <button id="close-project-modal" class="px-8 py-3 bg-cyber-purple text-white rounded-lg font-bold hover:bg-cyber-purple/80 transition-colors">
-                            <i class="fas fa-times mr-2"></i>Close
-                        </button>
-                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="px-6 py-4 border-t border-zinc-200 bg-stonebg flex items-center justify-between">
+                    <a id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-tealbrand hover:text-tealdark hidden">
+                        <i class="fab fa-github mr-1.5"></i>View Repository
+                    </a>
+                    <button id="close-project-modal" class="ml-auto px-5 py-2 rounded-lg bg-zinc-900 text-white text-xs font-semibold hover:bg-zinc-800 transition-colors">
+                        Close
+                    </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Image Lightbox Modal -->
-    <div id="image-lightbox" class="fixed inset-0 z-[70] hidden bg-black/90 backdrop-blur-sm">
+    <!-- Lightbox Modal -->
+    <div id="image-lightbox" class="fixed inset-0 z-[70] hidden bg-zinc-950/90 backdrop-blur-xs">
         <div class="flex items-center justify-center min-h-screen p-4">
             <div class="relative max-w-4xl w-full">
-                <button id="close-lightbox" class="absolute top-4 right-4 z-[80] text-white hover:text-cyber-blue transition-colors bg-black/50 rounded-full p-2">
-                    <i class="fas fa-times text-2xl"></i>
+                <button id="close-lightbox" aria-label="Close lightbox" class="absolute -top-11 right-0 text-white/80 hover:text-white text-sm font-medium flex items-center gap-2">
+                    <span>Close</span> <i class="fas fa-times text-lg"></i>
                 </button>
-                <img id="lightbox-image" src="" alt="Project Image" class="w-full h-auto max-h-[80vh] object-contain rounded-lg">
-                <div class="text-center mt-4">
-                    <p id="lightbox-caption" class="text-white text-lg"></p>
-                </div>
+                <img id="lightbox-image" src="" alt="Project Preview" class="w-full h-auto max-h-[80vh] object-contain rounded-xl bg-zinc-900">
+                <p id="lightbox-caption" class="text-center text-zinc-300 text-sm mt-3"></p>
             </div>
         </div>
     </div>
@@ -872,4 +1238,3 @@
     <script src="script.js"></script>
 </body>
 </html>
-

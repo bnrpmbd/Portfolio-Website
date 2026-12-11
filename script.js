@@ -1,144 +1,282 @@
-// Reset scroll position on page load
-window.addEventListener('beforeunload', function() {
-    window.scrollTo(0, 0);
-});
-
-// Ensure page starts at top when loaded
-window.addEventListener('load', function() {
-    setTimeout(() => {
-        window.scrollTo(0, 0);
-    }, 100);
-});
-
-// Also reset on DOMContentLoaded
-document.addEventListener('DOMContentLoaded', function() {
-    window.scrollTo(0, 0);
-    
-    // Smooth scrolling for navigation links
+document.addEventListener('DOMContentLoaded', function () {
+    // Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
-    
-    mobileMenuBtn.addEventListener('click', function() {
-        mobileMenu.classList.toggle('hidden');
-    });
 
-    // Smooth scrolling for navigation links
-    const navLinks = document.querySelectorAll('a[href^="#"]');
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-            
-            if (targetSection) {
-                targetSection.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-                
-                // Close mobile menu if open
-                mobileMenu.classList.add('hidden');
-            }
+    if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
         });
-    });
-
-    // Navbar background change on scroll
-    const navbar = document.querySelector('nav');
-    window.addEventListener('scroll', function() {
-        if (window.scrollY > 100) {
-            navbar.classList.add('bg-cyber-dark/95');
-            navbar.classList.remove('bg-cyber-dark/80');
-        } else {
-            navbar.classList.add('bg-cyber-dark/80');
-            navbar.classList.remove('bg-cyber-dark/95');
-        }
-    });
-
-    // Animate elements on scroll
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !entry.target.classList.contains('animate-slide-up')) {
-                entry.target.classList.add('animate-slide-up');
-            }
-        });
-    }, observerOptions);
-
-    // Observe all sections
-    const sections = document.querySelectorAll('section');
-    sections.forEach(section => {
-        observer.observe(section);
-    });
-
-    // Typewriter effect
-    const typewriterText = document.querySelector('.typewriter');
-    if (typewriterText) {
-        // Same texts for both mobile and desktop
-        const texts = [
-            'WebDev and Robotics Enthusiast',
-            'JavaScript & Python Specialist',
-            'Undergraduate Student of Electrical Engineering',
-            'Problem Solver & Innovation Driver'
-        ];
-        
-        let textIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        let currentText = '';
-
-        function type() {
-            const fullText = texts[textIndex];
-            
-            if (isDeleting) {
-                currentText = fullText.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                currentText = fullText.substring(0, charIndex + 1);
-                charIndex++;
-            }
-            
-            typewriterText.textContent = currentText;
-            
-            let typeSpeed = isDeleting ? 50 : 100;
-            
-            if (!isDeleting && charIndex === fullText.length) {
-                typeSpeed = 2000; // Pause at end
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                textIndex = (textIndex + 1) % texts.length;
-                typeSpeed = 500; // Pause before next text
-            }
-            
-            setTimeout(type, typeSpeed);
-        }
-        
-        type();
     }
 
-    // Particle effect for hero section
-    createParticles();
+    // Smooth Scroll & Close Mobile Menu
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', function (e) {
+            const targetId = this.getAttribute('href');
+            if (targetId && targetId.length > 1) {
+                const targetEl = document.querySelector(targetId);
+                if (targetEl) {
+                    e.preventDefault();
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    if (mobileMenu) mobileMenu.classList.add('hidden');
+                }
+            }
+        });
+    });
 
-    // Contact form handling with Google Sheets integration
-    const contactForm = document.querySelector('#contact-form');
+    // Subtle Navbar Shadow on Scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (!navbar) return;
+        if (window.scrollY > 24) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // Clean Scroll Reveal
+    const revealSections = document.querySelectorAll('.reveal-section');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    revealSections.forEach(sec => revealObserver.observe(sec));
+
+
+    // Certifications & Honors Single-Row Auto-Sliding Carousel & Filter
+    const certTrack = document.getElementById('cert-slider-track');
+    const certPrevBtn = document.getElementById('cert-prev-btn');
+    const certNextBtn = document.getElementById('cert-next-btn');
+    const certDotsContainer = document.getElementById('cert-dots');
+    const certIndicator = document.getElementById('cert-slide-indicator');
+    const certFilterBtns = document.querySelectorAll('.cert-filter-btn');
+
+    if (certTrack && certPrevBtn && certNextBtn && certDotsContainer) {
+        let currentCertPage = 0;
+        let autoSlideTimer = null;
+        const AUTO_SLIDE_INTERVAL = 3500; // Auto-slide setiap 3.5 detik
+
+        function getVisibleCertSlides() {
+            return Array.from(certTrack.querySelectorAll('.cert-slide-card')).filter(
+                card => !card.classList.contains('hidden')
+            );
+        }
+
+        function getSlidesPerView() {
+            if (window.innerWidth >= 1024) return 3;
+            if (window.innerWidth >= 768) return 2;
+            return 1;
+        }
+
+        function getTotalPages() {
+            const visibleCount = getVisibleCertSlides().length;
+            const perView = getSlidesPerView();
+            return Math.max(1, Math.ceil(visibleCount / perView));
+        }
+
+        function goToCertPage(pageIndex, wrap = false) {
+            const totalPages = getTotalPages();
+            if (wrap) {
+                currentCertPage = ((pageIndex % totalPages) + totalPages) % totalPages;
+            } else {
+                currentCertPage = Math.max(0, Math.min(pageIndex, totalPages - 1));
+            }
+
+            const visibleSlides = getVisibleCertSlides();
+            const perView = getSlidesPerView();
+            const targetSlide = visibleSlides[currentCertPage * perView];
+
+            if (targetSlide) {
+                certTrack.scrollTo({
+                    left: targetSlide.offsetLeft - certTrack.offsetLeft,
+                    behavior: 'smooth'
+                });
+            }
+            updateCertControls();
+        }
+
+        function updateCertControls() {
+            const totalPages = getTotalPages();
+            if (currentCertPage >= totalPages) {
+                currentCertPage = totalPages - 1;
+            }
+
+            // Tetap aktif saat totalPages > 1 agar bisa looping mulus
+            certPrevBtn.disabled = totalPages <= 1;
+            certNextBtn.disabled = totalPages <= 1;
+
+            if (certIndicator) {
+                certIndicator.textContent = `Slide ${currentCertPage + 1} of ${totalPages}`;
+            }
+
+            certDotsContainer.innerHTML = '';
+            for (let i = 0; i < totalPages; i++) {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+                dot.className = i === currentCertPage
+                    ? 'h-2 w-7 rounded-full bg-tealbrand transition-all duration-300'
+                    : 'h-2 w-2 rounded-full bg-white hover:bg-tealbrand/40 transition-all duration-300';
+                dot.addEventListener('click', () => {
+                    goToCertPage(i);
+                    restartAutoSlide();
+                });
+                certDotsContainer.appendChild(dot);
+            }
+        }
+
+        function startAutoSlide() {
+            stopAutoSlide();
+            if (getTotalPages() <= 1) return;
+            autoSlideTimer = setInterval(() => {
+                goToCertPage(currentCertPage + 1, true);
+            }, AUTO_SLIDE_INTERVAL);
+        }
+
+        function stopAutoSlide() {
+            if (autoSlideTimer) {
+                clearInterval(autoSlideTimer);
+                autoSlideTimer = null;
+            }
+        }
+
+        function restartAutoSlide() {
+            stopAutoSlide();
+            startAutoSlide();
+        }
+
+        certPrevBtn.addEventListener('click', () => {
+            goToCertPage(currentCertPage - 1, true);
+            restartAutoSlide();
+        });
+
+        certNextBtn.addEventListener('click', () => {
+            goToCertPage(currentCertPage + 1, true);
+            restartAutoSlide();
+        });
+
+        // Jeda auto-slide saat kursor diarahkan ke area kartu/tombol
+        const certSection = document.getElementById('certifications');
+        if (certSection) {
+            certSection.addEventListener('mouseenter', stopAutoSlide);
+            certSection.addEventListener('mouseleave', startAutoSlide);
+        }
+
+        // Jeda auto-slide saat tab browser tidak aktif
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                stopAutoSlide();
+            } else {
+                startAutoSlide();
+            }
+        });
+
+        // Sinkronisasi indikator jika pengguna swipe manual di layar sentuh
+        let scrollTimeout;
+        certTrack.addEventListener('scroll', () => {
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                const visibleSlides = getVisibleCertSlides();
+                const perView = getSlidesPerView();
+                const totalPages = getTotalPages();
+                const scrollLeft = certTrack.scrollLeft;
+
+                let closestPage = 0;
+                let minDiff = Infinity;
+                for (let p = 0; p < totalPages; p++) {
+                    const slide = visibleSlides[p * perView];
+                    if (slide) {
+                        const slidePos = slide.offsetLeft - certTrack.offsetLeft;
+                        const diff = Math.abs(scrollLeft - slidePos);
+                        if (diff < minDiff) {
+                            minDiff = diff;
+                            closestPage = p;
+                        }
+                    }
+                }
+                if (closestPage !== currentCertPage) {
+                    currentCertPage = closestPage;
+                    updateCertControls();
+                }
+            }, 90);
+        });
+
+        // Filter kategori All / Certifications / Honors
+        certFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                certFilterBtns.forEach(b => {
+                    b.classList.remove('bg-tealbrand', 'text-white');
+                    b.classList.add('text-zinc-600');
+                });
+                btn.classList.add('bg-tealbrand', 'text-white');
+                btn.classList.remove('text-zinc-600');
+
+                const filter = btn.getAttribute('data-cert-filter');
+                certTrack.querySelectorAll('.cert-slide-card').forEach(card => {
+                    const type = card.getAttribute('data-cert-type');
+                    if (filter === 'all' || type === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+
+                currentCertPage = 0;
+                certTrack.scrollTo({ left: 0, behavior: 'smooth' });
+                updateCertControls();
+                restartAutoSlide();
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            updateCertControls();
+            goToCertPage(currentCertPage, false);
+        });
+
+        updateCertControls();
+        startAutoSlide();
+    }
+
+    // Project Category Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const filter = btn.getAttribute('data-filter');
+            projectCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                if (filter === 'all' || category === filter) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+    });
+
+    // Contact Form Submission (Preserved Google Apps Script endpoint)
+    const contactForm = document.getElementById('contact-form');
     if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
+        contactForm.addEventListener('submit', function (e) {
             e.preventDefault();
-            
             const submitBtn = document.getElementById('submit-btn');
             const submitText = document.getElementById('submit-text');
             const submitLoader = document.getElementById('submit-loader');
-            
-            // Show loading state
+
             submitBtn.disabled = true;
             submitText.textContent = 'Sending...';
             submitLoader.classList.remove('hidden');
-            
-            // Get form data
+
             const formData = new FormData(this);
             const data = {
                 name: formData.get('name'),
@@ -147,315 +285,303 @@ document.addEventListener('DOMContentLoaded', function() {
                 message: formData.get('message'),
                 timestamp: new Date().toISOString()
             };
-            
-            // Send to Google Sheets
+
             const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwvzdccT2OdgD9HPQc3M3FVz3jTvJEJJFzPlLDvehieqgS9p9uVoPI6yJB3C9pQsDuP/exec';
-            
+
             fetch(GOOGLE_SCRIPT_URL, {
                 method: 'POST',
                 mode: 'no-cors',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data)
             })
             .then(() => {
-                // Reset button state
                 submitBtn.disabled = false;
                 submitText.textContent = 'Send Message';
                 submitLoader.classList.add('hidden');
-                
-                // Show success message
-                showNotification('Message sent successfully! I\'ll get back to you soon.', 'success');
-                
-                // Reset form
+                showNotification('Message sent successfully. Thank you for reaching out!', 'success');
                 this.reset();
             })
-            .catch(error => {
-                console.error('Error:', error);
-                
-                // Reset button state
+            .catch(() => {
                 submitBtn.disabled = false;
                 submitText.textContent = 'Send Message';
                 submitLoader.classList.add('hidden');
-                
-                // Show error message
-                showNotification('Failed to send message. Please try again.', 'error');
+                showNotification('Failed to send message. Please try again or reach out directly via email.', 'error');
             });
         });
     }
 
-    // View Work button functionality
-    const viewWorkBtn = document.getElementById('view-work-btn');
-    if (viewWorkBtn) {
-        viewWorkBtn.addEventListener('click', function() {
-            document.querySelector('#projects').scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        });
-    }
+    // Modal & Lightbox Logic
+    const modal = document.getElementById('project-modal');
+    const lightboxModal = document.getElementById('image-lightbox');
+    const closeModalBtn = document.getElementById('close-modal');
+    const closeProjectModalBtn = document.getElementById('close-project-modal');
+    const closeLightboxBtn = document.getElementById('close-lightbox');
 
-    // View All Projects functionality
-    const viewAllProjectsBtn = document.getElementById('view-all-projects-btn');
-    const additionalProjects = document.getElementById('additional-projects');
-    
-    if (viewAllProjectsBtn && additionalProjects) {
-        viewAllProjectsBtn.addEventListener('click', function() {
-            if (additionalProjects.classList.contains('hidden')) {
-                // Show additional projects
-                additionalProjects.classList.remove('hidden');
-                additionalProjects.style.opacity = '0';
-                additionalProjects.style.transform = 'translateY(20px)';
-                
-                // Animate in
-                setTimeout(() => {
-                    additionalProjects.style.transition = 'all 0.5s ease-out';
-                    additionalProjects.style.opacity = '1';
-                    additionalProjects.style.transform = 'translateY(0)';
-                    
-                    // Add event listeners to newly visible project areas
-                    setupAdditionalProjectListeners();
-                }, 10);
-                
-                this.textContent = 'Show Less Projects';
-            } else {
-                // Hide additional projects
-                additionalProjects.style.transition = 'all 0.3s ease-in';
-                additionalProjects.style.opacity = '0';
-                additionalProjects.style.transform = 'translateY(-20px)';
-                
-                setTimeout(() => {
-                    additionalProjects.classList.add('hidden');
-                }, 300);
-                
-                this.textContent = 'View All Projects';
+    document.querySelectorAll('.view-project-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openProjectModal(btn.getAttribute('data-project'));
+        });
+    });
+
+    document.querySelectorAll('.view-project-area').forEach(area => {
+        area.addEventListener('click', (e) => {
+            if (!e.target.closest('button') && !e.target.closest('a')) {
+                openProjectModal(area.getAttribute('data-project'));
             }
         });
+    });
+
+    if (closeModalBtn) closeModalBtn.addEventListener('click', closeProjectModal);
+    if (closeProjectModalBtn) closeProjectModalBtn.addEventListener('click', closeProjectModal);
+    if (closeLightboxBtn) closeLightboxBtn.addEventListener('click', closeLightbox);
+
+    if (modal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeProjectModal();
+        });
     }
 
-    // Skills animation
-    animateSkills();
+    if (lightboxModal) {
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) closeLightbox();
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (lightboxModal && !lightboxModal.classList.contains('hidden')) {
+                closeLightbox();
+            } else if (modal && !modal.classList.contains('hidden')) {
+                closeProjectModal();
+            }
+        }
+    });
 });
 
-// Particle system for hero section
-function createParticles() {
-    const heroSection = document.querySelector('#home');
-    const particleCount = 50;
-    
-    for (let i = 0; i < particleCount; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'absolute w-1 h-1 bg-cyber-blue rounded-full opacity-30 animate-float';
-        particle.style.left = Math.random() * 100 + '%';
-        particle.style.top = Math.random() * 100 + '%';
-        particle.style.animationDelay = Math.random() * 3 + 's';
-        particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
-        heroSection.appendChild(particle);
-    }
-}
-
-// Skills animation
-function animateSkills() {
-    const skillBars = document.querySelectorAll('.skill-item');
-    
-    const skillObserver = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const progressBar = entry.target.querySelector('.skill-bar');
-                if (progressBar) {
-                    const targetWidth = progressBar.getAttribute('data-width');
-                    progressBar.style.width = '0%';
-                    progressBar.style.transition = 'none';
-                    
-                    setTimeout(() => {
-                        progressBar.style.transition = 'width 2s ease-in-out';
-                        progressBar.style.width = targetWidth;
-                    }, 200);
-                }
-            }
-        });
-    }, { threshold: 0.3 });
-    
-    skillBars.forEach(skill => {
-        skillObserver.observe(skill);
-    });
-}
-
-// Notification system
+// Clean Notification Toast
 function showNotification(message, type = 'info') {
     const notification = document.createElement('div');
-    notification.className = `fixed top-20 right-6 p-4 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300`;
-    
-    switch (type) {
-        case 'success':
-            notification.classList.add('bg-green-500', 'text-white');
-            break;
-        case 'error':
-            notification.classList.add('bg-red-500', 'text-white');
-            break;
-        default:
-            notification.classList.add('bg-cyber-blue', 'text-cyber-dark');
+    notification.className = 'fixed bottom-6 right-6 px-5 py-3.5 rounded-xl shadow-lg z-50 text-sm font-medium flex items-center gap-2.5 transform translate-y-4 opacity-0 transition-all duration-300';
+
+    if (type === 'success') {
+        notification.classList.add('bg-zinc-900', 'text-white', 'border', 'border-zinc-700');
+    } else if (type === 'error') {
+        notification.classList.add('bg-red-600', 'text-white');
+    } else {
+        notification.classList.add('bg-tealbrand', 'text-white');
     }
-    
+
     notification.innerHTML = `
-        <div class="flex items-center space-x-2">
-            <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'times' : 'info'}-circle"></i>
-            <span>${message}</span>
-        </div>
+        <i class="fas fa-${type === 'success' ? 'check-circle text-emerald-400' : type === 'error' ? 'circle-exclamation' : 'info-circle'}"></i>
+        <span>${message}</span>
     `;
-    
+
     document.body.appendChild(notification);
-    
-    // Animate in
-    setTimeout(() => {
-        notification.classList.remove('translate-x-full');
-    }, 100);
-    
-    // Animate out after 3 seconds
-    setTimeout(() => {
-        notification.classList.add('translate-x-full');
-        setTimeout(() => {
-            document.body.removeChild(notification);
-        }, 300);
-    }, 3000);
-}
-
-// Cursor trail effect
-let mouseX = 0;
-let mouseY = 0;
-let trailElements = [];
-
-document.addEventListener('mousemove', function(e) {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-});
-
-function createCursorTrail() {
-    if (trailElements.length > 20) {
-        const oldElement = trailElements.shift();
-        if (oldElement && oldElement.parentNode) {
-            oldElement.parentNode.removeChild(oldElement);
-        }
-    }
-    
-    const trail = document.createElement('div');
-    trail.className = 'fixed w-2 h-2 bg-cyber-blue rounded-full pointer-events-none z-40 opacity-60';
-    trail.style.left = mouseX + 'px';
-    trail.style.top = mouseY + 'px';
-    trail.style.transform = 'translate(-50%, -50%)';
-    trail.style.transition = 'opacity 0.5s ease-out';
-    
-    document.body.appendChild(trail);
-    trailElements.push(trail);
-    
-    setTimeout(() => {
-        trail.style.opacity = '0';
-    }, 100);
-}
-
-// Create cursor trail effect on desktop
-if (window.innerWidth > 768) {
-    setInterval(createCursorTrail, 50);
-}
-
-// Parallax effect for hero section
-window.addEventListener('scroll', function() {
-    const scrolled = window.pageYOffset;
-    const heroElements = document.querySelectorAll('#home .animate-float');
-    
-    heroElements.forEach((element, index) => {
-        const speed = 0.5 + (index * 0.1);
-        element.style.transform = `translateY(${scrolled * speed}px)`;
+    requestAnimationFrame(() => {
+        notification.classList.remove('translate-y-4', 'opacity-0');
     });
-});
 
-// Loading animation
-window.addEventListener('load', function() {
-    const loadingScreen = document.createElement('div');
-    loadingScreen.className = 'fixed inset-0 bg-cyber-dark z-50 flex items-center justify-center';
-    loadingScreen.innerHTML = `
-        <div class="text-center">
-            <div class="w-16 h-16 border-4 border-cyber-blue border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-            <div class="text-cyber-blue text-xl font-cyber">Loading...</div>
-        </div>
-    `;
-    
-    document.body.appendChild(loadingScreen);
-    
     setTimeout(() => {
-        loadingScreen.style.opacity = '0';
-        loadingScreen.style.transition = 'opacity 0.5s ease-out';
-        setTimeout(() => {
-            document.body.removeChild(loadingScreen);
-        }, 500);
-    }, 1000);
-});
-
-// Matrix rain effect (optional, can be enabled for extra futuristic feel)
-function createMatrixRain() {
-    const matrixContainer = document.createElement('div');
-    matrixContainer.className = 'fixed inset-0 pointer-events-none z-0 opacity-10';
-    matrixContainer.innerHTML = `
-        <canvas id="matrix-canvas" class="w-full h-full"></canvas>
-    `;
-    document.body.appendChild(matrixContainer);
-    
-    const canvas = document.getElementById('matrix-canvas');
-    const ctx = canvas.getContext('2d');
-    
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    
-    const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
-    const matrixArray = matrix.split("");
-    
-    const fontSize = 10;
-    const columns = canvas.width / fontSize;
-    
-    const drops = [];
-    for (let x = 0; x < columns; x++) {
-        drops[x] = 1;
-    }
-    
-    function draw() {
-        ctx.fillStyle = 'rgba(10, 10, 10, 0.04)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        
-        ctx.fillStyle = '#00d2ff';
-        ctx.font = fontSize + 'px monospace';
-        
-        for (let i = 0; i < drops.length; i++) {
-            const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
-            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-            
-            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                drops[i] = 0;
-            }
-            drops[i]++;
-        }
-    }
-    
-    setInterval(draw, 35);
-    
-    window.addEventListener('resize', function() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    });
+        notification.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => notification.remove(), 300);
+    }, 3500);
 }
 
-createMatrixRain();
-
-// Project data
+// Complete Project Database (9 Older Projects + 6 Newer Projects)
 const projectsData = {
-    project1: {
-        title: "Website Form Laporan Anomali",
+    project10: {
+        category: "Network & Security • Jun 2026",
+        title: "Palm Oil Mill Enterprise Network Infrastructure & Security Design",
+        repoUrl: "",
         description: [
-            "This Anomaly Report Web Application is built using Google Apps Script as a serverless backend and Google Sheets as the primary storage, with a simple frontend based on HTML, CSS, and Vanilla JavaScript. Its main goal is to simplify the operational anomaly reporting process (morning & afternoon shifts), ensure data format consistency, and provide a recap ready for analysis by both operational and management teams.",
-            "Frontend: Structured HTML, minimal CSS for readability, and JavaScript that handles validation, field toggles, and google.script.run communication. The implementation focuses on input speed (autofocus, tab order) and visual feedback to enable operators to work quickly in the field.",
-            "Backend (Google Apps Script): The doGet() function renders the page, while the saveData(form) function performs field → header mapping, server-side validation, sheet creation (if it doesn't already exist), row appending, and error logging. The PropertiesService stores the spreadsheetId so the integration is configurable and stateless.",
-            "Storage: Google Sheets serves as a lightweight database — easy to manage, supports filters, charts, and CSV export for further analysis.",
-            "The application utilizes standard Google Apps permissions: only authorized users can edit sheets (if configured). Sensitive data can be mitigated by avoiding unnecessary personal data input and setting role permissions (Viewer/Editor) according to company policy. Regular backups and sheet rotation (monthly/quarterly) are recommended to meet data retention compliance and maintain performance.",
-            "The modular design (UI separated from backend logic) makes adding new fields or categories easy—just add headers and adjust the mapping in the backend. For large data scales, a strategy of rotating sheets per period and exporting to BigQuery or an external analytics system is recommended."
+            "End-to-end enterprise network architecture design and simulation for a Palm Oil Mill separating Loading Ramp, Sterilizer, Digester, Threshing, Pressing, Clarification, Kernel Station, Boiler, Power House, WTP, and the Control Room (SCADA, Master Database, and TACACS+ server).",
+            "Perimeter security and routing implementation encompassing BGP (AS 65000), Extended ACLs (FIREWALL_OUTSIDE_IN), Cisco IOS Intrusion Prevention System (IPS), encrypted SSH remote management, and Easy VPN (IPsec ISAKMP + ESP) for secure remote access."
+        ],
+        images: [
+            "assets/Projects/PalmOil_Topologi.png",
+            "assets/Projects/PalmOil_BGP.png",
+            "assets/Projects/PalmOil_Firewall_ACL.png",
+            "assets/Projects/PalmOil_VPN_Policy.png",
+            "assets/Projects/PalmOil_VPN_Client.png",
+            "assets/Projects/PalmOil_SSH_CLI.png",
+            "assets/Projects/PalmOil_IPS_Alert.png"
+        ],
+        techStack: ["Cisco Packet Tracer", "VLAN & Subnetting", "BGP (AS 65000)", "Cisco IOS IPS", "Extended Firewall ACL", "Easy VPN (IPsec)", "TACACS+ & SSH"],
+        features: [
+            "Multi-area industrial topology isolating production, utility, and Control Room SCADA/TACACS+ segments",
+            "BGP (AS 65000) dynamic routing with structured subnet allocation and dedicated VPN IP pools",
+            "Perimeter Extended ACL policy (FIREWALL_OUTSIDE_IN) restricting SSH access exclusively to authorized VPN subnets",
+            "Encrypted Easy VPN tunnels (AES + SHA-HMAC) and real-time intrusion detection powered by Cisco IOS IPS"
+        ]
+    },
+    project17: {
+        category: "Software Engineering • Dec 2026",
+        title: "Dungeon & Arena Tactical Engine",
+        repoUrl: "",
+        description: [
+            "Modular turn-based tactical combat simulation engine built using Java Object-Oriented Programming (OOP) and managed with Apache Maven.",
+            "Implements clean domain architecture covering turn management (battle phase state machine), elemental damage calculation, state-history action undo mechanics, status effects (poison & immunity), dynamic skill rule loading via Java Reflection, and loot inventory sorting."
+        ],
+        images: [
+            "assets/Projects/Dungeon_01_CLI_Demo.png",
+            "assets/Projects/Dungeon_02_JUnit_Tests.png"
+        ],
+        techStack: ["Java (OOP)", "JUnit 5", "Apache Maven", "Java Reflection", "Design Patterns"],
+        features: [
+            "Complete battle-phase state machine (Player Turn, Action Execution, Enemy Turn, End Turn) with structured combat logs",
+            "Action undo mechanics restoring HP and combatant states to the previous turn snapshot",
+            "Dynamic skill loading via Java Reflection alongside mana, cooldown, and status immunity validation",
+            "Fully verified with 52 JUnit 5 unit tests across 8 test suites (0 failures, 0 errors)"
+        ]
+    },
+    project11: {
+        category: "Full-Stack Web • Apr 2026",
+        title: "Online Sales Consulting (OSC) Appointment Management System",
+        repoUrl: "",
+        description: [
+            "Sales consultation appointment scheduling management prototype developed during an internship at PT DES Teknologi Informasi (DESNET) using Laravel, Filament PHP (TALL Stack), and MySQL.",
+            "Automates meeting scheduling workflows, scheduled D-1 email reminder notifications via Artisan commands, automated Minutes of Meeting (MOM) PDF generation with action items, and Eloquent ORM-backed backlog tracking."
+        ],
+        images: [
+            "assets/Projects/OSC_01_Dashboard.png",
+            "assets/Projects/OSC_02_Schedules.png",
+            "assets/Projects/OSC_03_Create_Schedule_1.png",
+            "assets/Projects/OSC_07_OSC_Results.png",
+            "assets/Projects/OSC_09_MOM_PDF_1.png",
+            "assets/Projects/OSC_11_Backlogs.png",
+            "assets/Projects/OSC_19_Login_reCAPTCHA.png",
+            "assets/Projects/OSC_24_Email_Reminder.png"
+        ],
+        techStack: ["Laravel", "Filament PHP", "TALL Stack", "MySQL", "Eloquent ORM", "Google reCAPTCHA v3", "RBAC"],
+        features: [
+            "Interactive analytics dashboard displaying total feedback, average ratings, task status percentages, and rating distributions",
+            "Dynamic appointment scheduling with multi-parameter filters and automated D-1 email reminder Artisan commands",
+            "Automated post-meeting Minutes of Meeting (MOM) PDF generator with backlog tracking and PIC assignment",
+            "Layered security featuring Role-Based Access Control (Admin, Support, Employee), email password reset, and Google reCAPTCHA v3"
+        ]
+    },
+    project12: {
+        category: "Full-Stack Platform • Dec 2025",
+        title: "Trinode Solutions — Digital Agency Platform",
+        repoUrl: "",
+        description: [
+            "Full-stack web platform for digital solutions agency Trinode Solutions (trinodesolutions.my.id) built with Next.js 14 App Router and TypeScript for fast page loads and SEO optimization via Server-Side Rendering (SSR).",
+            "Showcases company profile, collaboration philosophy, digital service catalog, template showcase, service pricing packages, and a project consultation form backed by Supabase (PostgreSQL) and Vercel CI/CD."
+        ],
+        images: [
+            "assets/Projects/Trinode_01_Hero.png",
+            "assets/Projects/Trinode_02_About_Filosofi.png",
+            "assets/Projects/Trinode_03_Values.png",
+            "assets/Projects/Trinode_04_Services_1.png",
+            "assets/Projects/Trinode_05_Services_2.png",
+            "assets/Projects/Trinode_06_Showcase.png",
+            "assets/Projects/Trinode_07_Pricing.png",
+            "assets/Projects/Trinode_08_Contact.png"
+        ],
+        techStack: ["Next.js 14", "TypeScript", "Tailwind CSS", "Supabase (PostgreSQL)", "Vercel CI/CD"],
+        features: [
+            "Next.js App Router architecture with Server-Side Rendering (SSR) for optimal performance and SEO",
+            "Interactive portfolio showcase, transparent service pricing matrix, and agency philosophy sections",
+            "Cloud PostgreSQL database integration via Supabase for managing client consultation inquiries",
+            "Continuous automated builds and deployments through Vercel CI/CD pipelines"
+        ]
+    },
+    project18: {
+        category: "Android Mobile App • Dec 2025",
+        title: "CatatIn — Personal Productivity & Finance App",
+        repoUrl: "",
+        description: [
+            "Android-based personal productivity application designed to unify daily note-taking, To-Do lists & scheduled agendas, and personal cash-flow tracking in a single cohesive interface.",
+            "Built with fast, offline-first local SQLite storage featuring a monthly balance summary on the Home screen."
+        ],
+        images: [
+            "assets/Projects/CatatIn_01_Splash.jpeg",
+            "assets/Projects/CatatIn_02_Beranda.jpeg",
+            "assets/Projects/CatatIn_03_Catatan.jpeg",
+            "assets/Projects/CatatIn_04_ToDoList.jpeg",
+            "assets/Projects/CatatIn_05_Keuangan.jpeg"
+        ],
+        techStack: ["Android SDK", "Java", "SQLite", "Material UI", "Offline-First Storage"],
+        features: [
+            "Unified home dashboard with income, expense, and monthly balance summaries plus active note previews",
+            "Comprehensive Notes module featuring instant search, note pinning, and category filtering",
+            "Scheduled To-Do List & Agenda management with due dates and deadline reminders",
+            "Daily finance tracker separating income and expense transactions in a structured ledger"
+        ]
+    },
+    project13: {
+        category: "Web Application • Dec 2025",
+        title: "Toko Kita — E-Commerce Management System",
+        repoUrl: "",
+        description: [
+            "Model-View-Controller (MVC) online store management web application developed using Laravel, PHP, and MySQL.",
+            "Engineered for efficient product catalog management with user authentication, product image uploads, and server-side data validation."
+        ],
+        images: [
+            "assets/Projects/TokoKita_01_Products.png",
+            "assets/Projects/TokoKita_02_Add_Product.png",
+            "assets/Projects/TokoKita_03_Edit_Product.png",
+            "assets/Projects/TokoKita_04_Dashboard.png",
+            "assets/Projects/TokoKita_05_Login.png"
+        ],
+        techStack: ["Laravel", "PHP", "MySQL", "Eloquent ORM", "MVC Architecture"],
+        features: [
+            "Secure user authentication with session management and a protected admin dashboard",
+            "Full Eloquent ORM CRUD operations for product catalog management including image uploads",
+            "Server-side input validation ensuring data consistency across pricing, descriptions, and product assets"
+        ]
+    },
+    project15: {
+        category: "Front-End SPA • Dec 2025",
+        title: "Game Store Platform — Web Front-End",
+        repoUrl: "",
+        description: [
+            "Single Page Application (SPA) for an interactive game store catalog built with React.js and JavaScript (ES6+).",
+            "Implements Component-Based Architecture featuring an interactive hero carousel, discounted game promotions, wishlist management, and a shopping bag (My Bag)."
+        ],
+        images: [
+            "assets/Projects/GameStore_01_Hero_Carousel.png",
+            "assets/Projects/GameStore_02_Promotions.png"
+        ],
+        techStack: ["React.js", "JavaScript (ES6+)", "CSS", "Single Page Application", "Responsive Design"],
+        features: [
+            "Interactive Single Page Application (SPA) game store catalog with an automated hero slider",
+            "Component-Based Architecture for promotional game cards, star ratings, wishlists, and shopping bags",
+            "Reactive application state management across category navigation, user library, and shopping bag"
+        ]
+    },
+    project16: {
+        category: "UI Implementation • Dec 2025",
+        title: "Fashion E-Commerce Landing Page",
+        repoUrl: "",
+        description: [
+            "Modern fashion e-commerce user interface (TokoFashion) designed and built with Tailwind CSS using a utility-first and mobile-first approach.",
+            "Supports adaptive Light Mode and Dark Mode themes and is tested across desktop, tablet, and smartphone viewports."
+        ],
+        images: [
+            "assets/Projects/Fashion_01_Desktop_Light.png",
+            "assets/Projects/Fashion_02_Desktop_Dark.png",
+            "assets/Projects/Fashion_03_Tablet_Light.jpeg",
+            "assets/Projects/Fashion_04_Tablet_Dark.jpeg",
+            "assets/Projects/Fashion_05_Mobile_Light.jpeg",
+            "assets/Projects/Fashion_06_Mobile_Dark.jpeg"
+        ],
+        techStack: ["Tailwind CSS", "HTML", "Mobile-First Design", "Dark Mode", "Grid Layout"],
+        features: [
+            "Modern fashion storefront interface crafted with utility-first Tailwind CSS",
+            "Full Light Mode and Dark Mode theme support with balanced visual contrast",
+            "Comprehensive responsiveness verified across Desktop, Tablet, and Mobile viewports"
+        ]
+    },
+    project1: {
+        category: "Serverless Web App • Jul 2025",
+        title: "Website Form Laporan Anomali",
+        repoUrl: "",
+        description: [
+            "This Anomaly Report Web Application is built using Google Apps Script as a serverless backend and Google Sheets as the primary storage, with a clean frontend based on HTML, CSS, and Vanilla JavaScript. Its main goal is to simplify operational anomaly reporting (morning & afternoon shifts), ensure data format consistency, and provide a recap ready for analysis.",
+            "Frontend: Structured HTML, minimal CSS for readability, and JavaScript handling validation, field toggles, and asynchronous google.script.run communication.",
+            "Backend & Storage: Google Apps Script performs field-to-header mapping, server-side validation, automatic sheet creation, timestamp logging, and PropertiesService configuration management."
         ],
         images: [
             "assets/Projects/Form_Laporan_Anomali.png",
@@ -463,58 +589,40 @@ const projectsData = {
             "assets/Projects/Form_Laporan_Anomali_Mobile.png",
             "assets/Projects/Form_Laporan_Anomali_Mobile_Opsi.png"
         ],
-        techStack: ["Google Apps Script", "JavaScript", "HTML5", "CSS3", "Google Sheets"],
+        techStack: ["Google Apps Script", "JavaScript (Vanilla)", "HTML5", "CSS3", "Google Sheets API"],
         features: [
-            "Dynamic Morning / Evening Form — Fields show or hide based on selected shift to reduce input errors",
-            "Client & Server Validation — Required fields validated in the browser and re-checked on the server before saving",
-            "Asynchronous Submission (No Reload) — Sends data via google.script.run so users get instant feedback without page refresh",
-            "Automatic Rekap Spreadsheet Creation — Script creates a structured Google Sheet with standard headers on first run",
-            "Append Row with Timestamp — Every report is recorded as a new row with server-side timestamp and metadata",
-            "Configuration Management via PropertiesService — Stores spreadsheetId and settings centrally so deployments require no manual configuration",
-            "User-Friendly Feedback — Clear success and error notifications with actionable messages for operators",
-            "Error Handling & Logging — Robust logging and descriptive error messages to simplify troubleshooting and maintenance",
-            "Optional Automatic Access Provisioning — Option to grant spreadsheet editor access automatically to owners or roles",
-            "Analysis-Ready Data Structure — Standardized columns (timestamp, operator, category, location, remarks, status) for easy filtering and pivoting",
-            "Operational Scalability — Support for per-period sheet rotation (e.g., monthly) to manage large datasets and maintain performance",
-            "Easy Deployment as Web App — Publishable as a Google Apps Script Web App with configurable access (internal/external) for quick rollout"
-        ],
+            "Dynamic Morning / Evening Form — Fields adapt based on selected operational shift to reduce input errors",
+            "Client & Server Validation — Required fields validated in browser and re-checked on server before saving",
+            "Asynchronous Submission — Sends data via google.script.run with instant feedback without page reload",
+            "Automatic Spreadsheet Recap & Timestamp — Appends structured rows with server-side timestamps for immediate analysis"
+        ]
     },
     project2: {
-        title: "Portfolio Website",
+        category: "Web Archive • 2025",
+        title: "Portfolio Website (Cyber Theme v1)",
+        repoUrl: "",
         description: [
-            "This portfolio website is a personal brand site built to present projects, skills, and experience in a concise and visually striking way. The design blends a clean layout with cyberpunk-inspired accents to communicate technical fluency and creative taste. The site emphasizes usability, responsiveness, and performance so that visitors and recruiters can quickly evaluate capabilities and navigate to examples of work.",
-            "Visitors arrive at a Home section with a typewriter-style headline and short bio, then can scroll or use the navigation to jump to About, Skills, Projects, Experience, and Contact sections. Projects are shown as interactive cards that expand or open modals with details and links (live/demo/code). Skills display animated progress indicators. A contact form enables visitors to compose a message with immediate client-side validation and feedback.",
-            "Markup & styling: semantic HTML5 structure with modular CSS; utility-first patterns are used for rapid layout and consistent spacing.",
-            "Interactivity: lightweight vanilla JavaScript controls navigation behavior, scroll-triggered animations (intersection observer), typewriter effect, and modal/project interactions.",
-            "Assets & fonts: Google Fonts for typographic polish and Font Awesome (or SVG icons) for crisp icons without heavy dependency overhead.",
-            "Hosting: the site is a static site ready for GitHub Pages, Netlify, or similar platforms—no backend required for core functionality.",
-            "Prioritizes fast load times through minimal JS and lightweight visuals; uses responsive images where applicable. Uses semantic markup and focus states for keyboard navigation; further accessibility auditing and ARIA improvements are scheduled.For very large portfolios or multimedia-heavy content, consider lazy-loading additional assets or moving heavy demos to separate demo pages."
+            "First full iteration of my personal portfolio website built with semantic HTML5, Tailwind CSS, and Vanilla JavaScript to present projects, skills, and contact details in a responsive single-page layout.",
+            "Features scroll-triggered reveal animations, interactive project detail modals with media lightboxes, and a serverless contact form connected to Google Sheets."
         ],
         images: [
             "assets/Projects/Website_Portofolio.png",
-            "assets/Projects/Website_Portofolio_Mobile.png",
+            "assets/Projects/Website_Portofolio_Mobile.png"
         ],
-        techStack: ["HTML5", "CSS3", "JavaScript", "Tailwind CSS", "Font Awesome", "Google Fonts", "GitHub Pages"],
+        techStack: ["HTML5", "CSS3", "Tailwind CSS", "Vanilla JavaScript", "Font Awesome", "GitHub Pages"],
         features: [
-            "Futuristic / cyberpunk-inspired design — neon gradients, glow effects, and modern typography for strong visual identity",
-            "Responsive layout — works smoothly across mobile, tablet, and desktop breakpoints",
-            "Smooth micro-interactions — entrance animations, hover effects, and typewriter hero text to increase engagement",
-            "Interactive project cards — hover details, view/code buttons, and modal/detail reveal for each project",
-            "Animated skill indicators — progress bars or radial meters that animate into view on scroll",
-            "Contact form with client-side feedback — validation and success/error notifications for immediate UX",
-            "Optional particle/matrix visual accents — lightweight canvas effects for extra polish without blocking content",
-            "Performance-minded — lazy content reveal, minimized assets, and static site architecture for fast page loads"
-        ],
+            "Responsive layout optimized for mobile, tablet, and desktop viewports",
+            "Interactive project cards with multi-image modal gallery and lightbox viewer",
+            "Client-side validated contact form integrated with Google Apps Script"
+        ]
     },
     project3: {
-        title: "Matrix Calculator - Static Web App",
+        category: "Numerical Web App • Aug 2025",
+        title: "Matrix Calculator — Static Web App",
+        repoUrl: "",
         description: [
-            "This project is a static web-based Matrix Calculator implemented with plain HTML, CSS, and JavaScript, enhanced by the math.js library. It’s designed for students, instructors, and engineers who need a quick, reliable tool to compute eigenvalues/eigenvectors and perform several matrix factorizations without installing software or requiring a server.",
-            "Users paste or type matrices using a minimal text format (space-separated numbers, newline-separated rows) or choose built-in examples. The UI validates the input, then runs the selected numerical method entirely on the client. Results are presented clearly: formatted matrices, decomposition components (L, U, P, D, etc.), eigenvectors, and verification checks that show the decomposed matrices recomposed back to the original, helping users confirm correctness.",
-            "Frontend: index.html provides the page structure and example presets; styles.css implements a clean, responsive design optimized for readability and mobile use.",
-            "Computation: script.js contains the MatrixCalculator class that handles parsing, validation, algorithm selection, numerical processing, and result formatting. math.js is used for core linear algebra operations (eigs, matrix multiplication, inversion, etc.). The script also implements several classical decomposition algorithms (Doolittle, Crout, Cholesky) with helpful error/warning messaging and preprocessing to improve numerical behavior.",
-            "Deployment: The app is static (HTML/CSS/JS). It can be hosted on GitHub Pages, Netlify, or any static hosting/CDN for instant public access.",
-            "The app relies on client-side numeric libraries (math.js). For very large matrices or extremely ill-conditioned systems, browser floating-point limits can affect results — the UI provides warnings and attempts safe preprocessing where possible. Intended for educational, prototyping, and light engineering tasks rather than production-scale linear algebra on huge datasets."
+            "A lightweight static web-based Matrix Calculator implemented with HTML, CSS, and Vanilla JavaScript powered by math.js. Designed for students and engineers to compute eigenvalues, eigenvectors, and matrix factorizations directly in the browser without requiring a backend server.",
+            "Includes built-in matrix presets, input validation, numerical preprocessing, and verification blocks showing recomposed matrices."
         ],
         images: [
             "assets/Projects/Kalkulator_Statis.png",
@@ -522,609 +630,398 @@ const projectsData = {
             "assets/Projects/Kalkulator_Statis_Fitur.png",
             "assets/Projects/Kalkulator_Statis_Hasil.png"
         ],
-        techStack: ["HTML5", "CSS3", "JavaScript (Vanilla) + math.js", "GitHub Pages"],
+        techStack: ["HTML5", "CSS3", "Vanilla JavaScript", "math.js", "GitHub Pages"],
         features: [
-            "Multiple matrix methods — eigenvalues & eigenvectors, diagonalization, LU, Cholesky, Doolittle, and Crout decompositions",
-            "Text-to-matrix input — paste or type matrices with space-separated elements and newline-separated rows; example presets included",
-            "Client-side validation & preprocessing — checks square/symmetric/positive-definite conditions and applies safe preprocessing (symmetrize / small diagonal adjustments) when necessary",
-            "Readable numeric output — nicely formatted matrices, eigenvalues and verification blocks (e.g., P × D × P⁻¹, L × U)",
-            "User-friendly UX — responsive layout, monospace matrix output, in-place results with success/error/warning messages",
-            "No backend required — fully static, easy to host on GitHub Pages or any static host",
-            "Robust numeric handling — uses math.js for core numerical routines and includes fallback/extra checks for numerical stability"
-        ],
+            "Supports eigenvalues & eigenvectors, diagonalization, LU, Cholesky, Doolittle, and Crout decompositions",
+            "Plain-text matrix input parser with built-in example presets",
+            "Client-side validation and verification checks (e.g., L × U and P × D × P⁻¹)"
+        ]
     },
     project4: {
+        category: "Python Web App • 2025",
         title: "Streamlit Matrix Calculator",
+        repoUrl: "",
         description: [
-            "This Streamlit Matrix Calculator is an interactive Python application that simplifies matrix analysis for students and engineers. It provides a friendly web interface for computing eigenvalues/eigenvectors, performing diagonalization, and executing multiple matrix factorizations (LU, Cholesky, Doolittle, Crout) using reliable numerical libraries. The app is intended as an educational and demonstration tool that runs locally or on any Streamlit-compatible host.",
-            "Users paste or type a matrix in a plain-text area (space-separated numbers, newline-separated rows). They select the desired method from a dropdown and press a single button to run the calculation. The app displays the original (and if applicable, preprocessed) matrix, the decomposition components (P, L, U, D, P⁻¹, etc.), and composition checks (e.g., L × U or P × D × P⁻¹) so users can verify results immediately. Informative messages appear on input errors or numerical failures.",
-            "Frontend / UI (Streamlit): apps.py uses Streamlit widgets (st.text_area, st.selectbox, st.button, st.write) to build the interface and control flow. The app organizes computation branches per selected method and prints results in readable matrices and headers.",
-            "Computation (NumPy / SciPy): matrix parsing uses numpy.array conversions; eigen computations and diagonalization use numpy.linalg.eig; LU decomposition uses scipy.linalg.lu; Cholesky uses numpy.linalg.cholesky. Several custom implementations (Doolittle, Crout) are implemented directly in Python for pedagogical clarity.",
-            "Preprocessing & checks: functions test for squareness, symmetry, and positive-definiteness. For Cholesky, non-symmetric matrices are symmetrized and non-positive-definite matrices are nudged by adding a small diagonal offset to ensure stability before attempting decomposition.",
-            "Uses double-precision NumPy/SciPy routines; accurate for moderate-size matrices typical in coursework and demonstrations. For very large matrices or extremely ill-conditioned problems, browser-less high-performance computing (or server-side arbitrary-precision libraries) is recommended. The app includes preprocessing and warns users when a method is likely to fail."
+            "Interactive Python web application built with Streamlit, NumPy, and SciPy for exploring linear algebra and matrix decompositions.",
+            "Provides immediate display of original and preprocessed matrices, decomposition factors (P, L, U, D, P⁻¹), and reconstruction verification."
         ],
         images: [
             "assets/Projects/Kalkulator_Python.png",
             "assets/Projects/Kalkulator_Python_Fitur.png",
             "assets/Projects/Kalkulator_Python_Hasil.png"
         ],
-        techStack: ["Python", "Streamlit", "NumPy", "SciPy", "Plain-text matrix I/O"],
+        techStack: ["Python", "Streamlit", "NumPy", "SciPy"],
         features: [
-            "Interactive Streamlit UI — simple input area and controls to pick matrix method and run computations with one click",
-            "Multiple decomposition & analysis methods — eigenvalues & eigenvectors, diagonalization, LU (with permutation), Cholesky, Doolittle, and Crout",
-            "Client-like (interactive) experience in Python — immediate display of input, processed matrix, factors (L, U, P, D, P⁻¹), and verification blocks (e.g., L × U)",
-            "Preprocessing for numerical stability — auto-symmetrize and small-diagonal-adjustment routines for Cholesky and positive-definiteness checks",
-            "Robust numeric libraries — uses NumPy for array ops and SciPy for LU decomposition (permutation matrix P included)",
-            "User-friendly error handling — informative error or warning messages when decomposition fails or input is invalid (non-square, singular, etc.)",
-            "Zero-devops demo — run locally with streamlit run apps.py using the provided requirements.txt"
-        ],
+            "Interactive Streamlit interface for single-click linear algebra analysis",
+            "Computes eigenvalues/eigenvectors, diagonalization, LU (with permutation), Cholesky, Doolittle, and Crout",
+            "Automatic symmetrization and diagonal stability adjustments with clear diagnostic warnings"
+        ]
     },
     project5: {
+        category: "Web Archive • 2024",
         title: "Portfolio Website (Beta)",
+        repoUrl: "",
         description: [
-            "Portfolio Website (Beta) is a static personal website built as a practical exercise while learning HTML and CSS. The site demonstrates core front-end fundamentals—semantic HTML structure, responsive layout with Bootstrap, modular CSS for spacing and colors, and small JavaScript enhancements for interactivity and animations. It’s designed as a clean one-page portfolio to present a short bio, sample projects, and a contact form.",
-            "Visitors land on a Home (Jumbotron) with profile image and headline, scroll to read About details, inspect project cards in the Projects section, and send messages via the Contact form. Visual polish is added with scroll-triggered AOS animations and a GSAP-driven animated subtitle to make the interface feel more dynamic. Successful contact submissions trigger a visible alert and reset the form.",
-            "Markup & layout: built with HTML5 and Bootstrap 5 components (responsive navbar, container/rows/cols, and card components for projects).",
-            "Styling: a concise style.css controls section spacing, background colors, and footer styles—keeps styles easy to read and modify as you learn.",
-            "Interactivity: vanilla JS handles form submit via fetch() to a Google Apps Script endpoint, toggles loading/success states, and initializes AOS. GSAP (with TextPlugin) animates hero text and adds entrance effects for key elements.",
-            "Current accessibility and ARIA support can be improved (e.g., focus states, aria-labels, and form validations). Next iterations could add lazy-loaded images, a resume download, project detail modals, or a simple CMS for easier content updates."
+            "Initial static personal portfolio website built with HTML5, CSS3, and Bootstrap 5 as a foundational front-end engineering exercise.",
+            "Enhanced with AOS scroll animations, GSAP TextPlugin hero typography, and a Google Apps Script contact endpoint."
         ],
         images: [
             "assets/Projects/Portfolio_Website(Beta).png",
             "assets/Projects/Portfolio_Website(Beta)_Mobile.png"
         ],
-        techStack: ["HTML5", "CSS3", "Bootstrap 5", "JavaScript (Vanilla)", "AOS", "GSAP (Text-plugin)"],
+        techStack: ["HTML5", "CSS3", "Bootstrap 5", "Vanilla JavaScript", "AOS", "GSAP"],
         features: [
-            "Learning-focused build — created as a hands-on exercise to practice HTML and CSS fundamentals while applying Bootstrap components",
-            "Responsive layout — mobile-first navbar and Bootstrap grid ensure the site adapts across screen sizes",
-            "Hero / jumbotron section — profile photo, large name headline, and animated subtitle powered by GSAP TextPlugin",
-            "Modular sections — distinct About, Projects (card gallery), and Contact areas for clear navigation and content discovery",
-            "Scroll & entrance animations — AOS provides animated reveals for cards and text to improve perceived polish",
-            "Contact form with Google Apps Script integration — client-side form handling posts messages to a Google Apps Script endpoint and shows success feedback",
-            "Simple, maintainable CSS — short, focused stylesheet for section spacing and color accents (practice in structuring styles)",
-            "Static-hosting friendly — no backend required (perfect for GitHub Pages / Netlify demos)"
-        ],
+            "Mobile-first responsive layout built with Bootstrap 5 grid and navbar",
+            "Animated subtitle transitions powered by GSAP TextPlugin and AOS scroll reveals",
+            "Contact form integrated with Google Apps Script"
+        ]
     },
     project6: {
+        category: "Microcontroller Simulation • 2025",
         title: "Automatic Hand Dryer Simulation",
+        repoUrl: "",
         description: [
-            "Hand Dryer Otomatis is a hands-free hand dryer prototype implemented and verified in Proteus. The project combines an embedded microcontroller program (assembly .a51) with a Proteus schematic to simulate a real-world electromechanical device: the system senses a user’s hands, activates a fan for a controlled interval, shows status indicators, and enforces simple safety timeouts.",
-            "When a user places hands within the sensor range, the sensor output is read by the microcontroller. The firmware debounces the input, starts a drying timer, and energizes the motor driver. LEDs (or an LCD) provide immediate feedback. After the timer ends, the system switches off the motor and returns to idle. If a fault or unexpected condition occurs (e.g., continuous sensor trigger beyond a safety limit), the firmware stops the motor and shows an error/status.",
-            "Firmware: written in 8051 assembly (.a51 source) targeting a standard 8051-family device; implements I/O polling or interrupt-driven sensing, timer routines for drying duration, and output control for motor driver and indicators.",
-            "Schematic & simulation: Proteus schematic models the microcontroller, sensor (IR/PIR), power switch (relay/MOSFET), motor (DC motor model), and status LEDs/LCD. Virtual instruments (oscilloscope, logic analyzer) are used for verification and debugging.",
-            "Testing approach: run the Proteus simulation with the assembled HEX loaded into the microcontroller; inspect signal waveforms, validate timing, and iterate on firmware timing/logic.",
-            "Current implementation is a simulation/prototype — real hardware introduces power, thermal, EMC, and mechanical considerations. Next steps: prototype on real hardware (devboard + driver), add closed-loop motor speed control, implement temperature monitoring, and include energy-saving modes or user-configurable settings."
+            "Touchless automatic hand dryer prototype implemented in 8051 assembly (.a51) and verified in Proteus 8 Professional.",
+            "The firmware polls infrared obstacle sensor inputs, manages debouncing and timed drying cycles, drives a relay-controlled motor load, and enforces safety run-time limits."
         ],
         images: [
             "assets/Projects/Rangkaian_HandDryer.png",
             "assets/Projects/SourceCode_HandDryer.png"
         ],
-        techStack: ["Proteus", "8051 (Keil .a51 assembly)", "Virtual instruments", "Basic electromechanical components"],
+        techStack: ["Proteus 8", "8051 Microcontroller", "Keil .a51 Assembly", "Infrared Sensor & Relay"],
         features: [
-            "Automatic detection & activation — sensor input triggers automatic switch-on of the dryer when hands are detected",
-            "Timed drying cycle — firmware manages an adjustable timer to run the fan for a fixed duration after detection",
-            "Motor power control — microcontroller drives a simulated driver (relay or MOSFET) to energize the fan; includes simple soft-start or fixed PWM (depending on implementation)",
-            "Status indicators — LEDs (or an optional LCD) show operational states: idle, drying, fault",
-            "Safety & fault handling — basic interlocks in firmware to avoid runaway operation (e.g., maximum-run timeout, sensor debounce)",
-            "Proteus-ready testbench — complete schematic and code allow step-through simulation, waveform inspection, and behavior verification using Proteus virtual instruments",
-            "Assembly-level firmware — small, efficient .a51 assembly program suitable for teaching embedded concepts (interrupts/polling, I/O, timers)"
-        ],
+            "Contactless hand detection via infrared sensor triggering timed motor activation",
+            "Low-level 8051 assembly routines for millisecond delay generation and input debouncing",
+            "Complete Proteus schematic testbench with virtual instruments for signal verification"
+        ]
     },
     project7: {
+        category: "Microcontroller Simulation • 2025",
         title: "Automatic Parking System Simulation",
+        repoUrl: "",
         description: [
-            "The Automatic Parking System project is a Proteus-simulated prototype that demonstrates core embedded control for small parking facilities. Firmware is written in 8051 assembly (.a51) and controls sensing, barrier actuation, occupancy counting, and user-facing indicators. The simulation-based approach enables verification of control logic and timing without immediate hardware.",
-            "A detecting sensor (simulated IR/ultrasonic/loop input) signals a vehicle arrival. The controller debounces the signal, checks current occupancy, actuates the barrier to allow passage (open → wait → close), updates the occupancy counter, and displays status (e.g., slot available / full). Exit events decrement the counter. If a fault or unusual condition occurs (e.g., actuator runs beyond safe time), the firmware triggers a safe-fail state and notifies via indicators.",
-            "Firmware: 8051 assembly implements a lightweight state machine, input debouncing, timer-driven actuator sequences, and display/update routines for occupancy.",
-            "Simulation: Proteus schematic models sensors, actuator drivers (relay/MOSFET or servo), display modules, and provides virtual instruments for step debugging. The .hex produced by Keil is loaded into the MCU model for runtime testing.",
-            "Testing & iteration: Virtual oscilloscope and logic analyzer logs help tune debounce windows and timeout values; iterative firmware builds are reloaded into Proteus to validate updates.",
-            "This is a simulation-first prototype; physical deployment requires attention to power electronics, safety interlocks, mechanical reliability, and EMC. Next steps: migrate firmware to C or a modern MCU (ARM/AVR/ESP), add secure access (RFID/QR), implement network telemetry/dashboard, or produce a hardware prototype with PCB and real sensors/drive stages."
+            "A Proteus-simulated Automatic Parking System programmed in 8051 assembly (.a51) featuring interrupt-driven vehicle detection, PWM barrier servo actuation, and real-time 7-segment occupancy counting."
         ],
         images: [
             "assets/Projects/Rangkaian_ParkirOtomatis.png",
             "assets/Projects/SourceCode_ParkirOtomatis.png"
         ],
-        techStack: ["Proteus", "8051 (Keil .a51 assembly)", "Common simulated components"],
+        techStack: ["Proteus 8", "8051 Microcontroller", "Keil .a51 Assembly", "7-Segment & Servo PWM"],
         features: [
-            "Vehicle detection & event handling — simulated sensors trigger entry/exit events with debounce logic",
-            "Gate/barrier control — microcontroller-managed actuator sequences (open → wait → close) with safety interlocks",
-            "Occupancy tracking — real-time increment/decrement counter for available parking slots and capacity enforcement",
-            "User feedback — status shown via LEDs, 7-segment counters or optional LCD messages (available/full/error)",
-            "Access & state machine logic — robust entry/exit sequencing, anti-bounce, and basic access checks",
-            "Safety/timeouts — configurable maximum actuator runtime and automatic fault handling to prevent stuck states",
-            "Proteus testbench & debugging — virtual instruments for waveform/state inspection, enabling repeatable testing before hardware",
-            "Didactic assembly code — compact .a51 firmware illustrating low-level embedded topics: timers, I/O, and finite-state machines"
-        ],
+            "External interrupt (INT0) vehicle detection with Timer0 PWM generation for gate control",
+            "Real-time vehicle occupancy counter displayed on 7-segment LED via 7447 BCD decoder",
+            "Verified end-to-end in Proteus 8 schematic simulation"
+        ]
     },
     project8: {
+        category: "Robotics Vision • 2024 – 2025",
         title: "YOLOv5 Object Detection in ROS2",
+        repoUrl: "",
         description: [
-            "This project implements a ROS2-integrated YOLOv5 object detection system designed for real-time robotic perception tasks. Built using rclpy, OpenCV, and PyTorch, the system consists of two main nodes:",
-            "✅Image Publisher Node — captures frames from a webcam or video input and publishes them as ROS2 image messages.",
-            "✅YOLOv5 Detector Node — subscribes to image topics, preprocesses frames, performs YOLOv5 inference, and overlays detection results (bounding boxes, class labels, and confidence values).",
-            "The system supports dynamic model loading, GPU acceleration, and stability checks. Results are displayed in an OpenCV visualization window, with FPS monitoring to evaluate performance.",
-            "",
-            "This setup is particularly valuable in robotics research, autonomous navigation, and human-robot interaction, as it provides a modular, plug-and-play perception component within the ROS2 ecosystem. The use of YOLOv5 ensures high detection accuracy across multiple object classes, while ROS2 integration guarantees interoperability with other robotic software stacks."
+            "Real-time YOLOv5 object detection system integrated into ROS2 using rclpy, PyTorch, and OpenCV for humanoid soccer robot perception.",
+            "Separates camera frame acquisition (image_publisher_node) from neural network inference (yolov5_detector_node) with live bounding-box visualization and FPS telemetry."
         ],
         images: [
             "assets/Projects/YOLOv5.jpg",
             "assets/Projects/YOLOv5.mp4"
         ],
-        techStack: ["ROS2", "rclpy", "YOLOv5", "PyThorch", "OpenCV", "CvBridge", "NumPy", "SciPy utilities"],
+        techStack: ["ROS2", "rclpy", "YOLOv5", "PyTorch", "OpenCV", "CvBridge"],
         features: [
-            "ROS2 Node Architecture — modular publisher and detector nodes (image_publisher_node, yolov5_detector_node) for clean integration in robotics pipelines",
-            "Real-time Object Detection — YOLOv5 model loaded via PyTorch with GPU/CPU support, running live inference on camera frames",
-            "Flexible Model Loading — automatic search for weights file (.pt) in local src or ROS2 package share directory, ensuring smooth deployment",
-            "Interactive Visualization — OpenCV display with bounding boxes, labels, and confidence scores overlaid on detected objects",
-            "Performance Monitoring — frame rate (FPS) overlay for real-time performance tracking",
-            "Error Handling & Logging — informative logs for missing weights, camera access errors, or invalid detections",
-            "ROS2 Ecosystem Ready — publishes and subscribes to sensor_msgs/Image topics, making it compatible with other ROS2 nodes (navigation, SLAM, etc.)"
-        ],
+            "Modular ROS2 publisher and detector node architecture over sensor_msgs/Image topics",
+            "Real-time ball and goalpost detection with GPU/CPU acceleration and live FPS monitoring",
+            "Seamless interoperability with downstream ROS2 navigation and decision-making nodes"
+        ]
     },
     project9: {
+        category: "Robotics Vision • 2025",
         title: "YOLOv12 Object Detection in ROS2",
+        repoUrl: "",
         description: [
-            "This project provides a ROS2-integrated YOLOv12 object detection system, leveraging Ultralytics’ latest YOLOv12 model for accurate and efficient real-time perception. Designed as a standalone ROS2 node (yolov12_detector_node), it captures video from a webcam or file, runs inference, and publishes annotated results to the ROS2 network.",
-            "The node is configurable through ROS2 parameters: users can specify the video source, YOLOv12 weights file, image size, and detection confidence threshold. Detected objects are visualized with bounding boxes, class labels, and confidence scores overlaid on the frame. The node also computes and displays real-time FPS for performance tracking.",
-            "Results are published to the detection_output ROS2 topic, allowing downstream modules (e.g., navigation, tracking, or manipulation) to subscribe and utilize object detection data. The use of Ultralytics YOLOv12 ensures modern detection accuracy and speed, while the ROS2 ecosystem provides modularity and interoperability.",
-            "This system is especially valuable for robotics research, autonomous systems, and education, as it bridges state-of-the-art computer vision with ROS2 middleware in a lightweight and deployable package."
+            "Upgraded real-time robotic vision pipeline integrating Ultralytics YOLOv12 into ROS2 (yolov12_detector_node) for lower inference latency and higher detection accuracy during live matches.",
+            "Supports runtime ROS2 parameters for video source, confidence threshold, input resolution, and custom model weights."
         ],
         images: [
             "assets/Projects/YOLOv12.jpg",
             "assets/Projects/YOLOv12.mp4"
         ],
-        techStack: ["ROS2", "rclpy", "YOLOv12", "Ultralytics", "OpenCV", "CvBridge", "NumPy", "Torch (via Ultralytics)"],
+        techStack: ["ROS2", "rclpy", "YOLOv12", "Ultralytics", "OpenCV", "CvBridge"],
         features: [
-            "ROS2 Node Architecture — implemented as a dedicated detection node (yolov12_detector_node) for seamless integration with other ROS2 packages",
-            "YOLOv12 Model Inference — loads pretrained YOLOv12 weights (bestv12.pt) and performs fast, accurate detection with bounding boxes and class labels",
-            "Configurable Parameters — runtime parameters for input source (webcam/video), confidence threshold, image size, and weights path",
-            "Real-time Visualization — OpenCV window shows annotated detections with class labels and FPS overlay for performance monitoring",
-            "ROS2 Image Publishing — annotated detection results published as sensor_msgs/Image to a ROS2 topic (detection_output) for downstream robotic modules",
-            "Performance Feedback — FPS calculation displayed directly on output frames to monitor system throughput",
-            "Error Handling & Logging — informative logs for model loading, video source errors, and runtime issues"
-        ],
+            "Real-time YOLOv12 inference integrated directly as a standalone ROS2 perception node",
+            "Configurable runtime parameters for source stream, weights path, image size, and confidence threshold",
+            "Publishes annotated visual streams to detection_output topic with live FPS overlay"
+        ]
     }
 };
 
-// Project modal functionality
-document.addEventListener('DOMContentLoaded', function() {
-    const modal = document.getElementById('project-modal');
-    const lightboxModal = document.getElementById('image-lightbox');
-    const closeModalBtn = document.getElementById('close-modal');
-    const closeProjectModalBtn = document.getElementById('close-project-modal');
-    const closeLightboxBtn = document.getElementById('close-lightbox');
-    const viewProjectBtns = document.querySelectorAll('.view-project-btn');
-
-    // Open modal when view button is clicked
-    viewProjectBtns.forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            e.stopPropagation(); // Prevent event bubbling
-            const projectId = this.getAttribute('data-project');
-            openProjectModal(projectId);
-        });
-    });
-
-    // Add click event to project cards for opening modal
-    document.querySelectorAll('.view-project-area').forEach(card => {
-        card.addEventListener('click', function(e) {
-            // Only trigger if the click wasn't on a button
-            if (!e.target.closest('button') && !e.target.closest('a')) {
-                const projectId = this.getAttribute('data-project');
-                openProjectModal(projectId);
-            }
-        });
-    });
-
-    // Close modal
-    closeModalBtn.addEventListener('click', closeProjectModal);
-    closeProjectModalBtn.addEventListener('click', closeProjectModal);
-    closeLightboxBtn.addEventListener('click', closeLightbox);
-
-    // Close modal when clicking outside
-    modal.addEventListener('click', function(e) {
-        if (e.target === modal) {
-            closeProjectModal();
-        }
-    });
-
-    // Close lightbox when clicking outside
-    lightboxModal.addEventListener('click', function(e) {
-        if (e.target === lightboxModal) {
-            closeLightbox();
-        }
-    });
-
-    // Close modal with Escape key
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            if (!lightboxModal.classList.contains('hidden')) {
-                closeLightbox();
-            } else if (!modal.classList.contains('hidden')) {
-                closeProjectModal();
-            }
-        }
-    });
-
-    function openProjectModal(projectId) {
-        const project = projectsData[projectId];
-        if (!project) return;
-
-        // Update modal content
-        document.getElementById('modal-title').textContent = project.title;
-        
-        // Update project gallery
-        const gallery = document.getElementById('project-gallery').querySelector('.grid');
-        gallery.innerHTML = '';
-        project.images.forEach((media, index) => {
-            const mediaDiv = document.createElement('div');
-            mediaDiv.className = 'relative group cursor-pointer';
-            
-            // Check if the file is a video
-            const isVideo = media.toLowerCase().endsWith('.mp4') || media.toLowerCase().endsWith('.webm') || media.toLowerCase().endsWith('.mov');
-            
-            if (isVideo) {
-                mediaDiv.innerHTML = `
-                    <video class="w-full h-48 object-cover rounded-lg group-hover:scale-105 transition-transform duration-300" muted loop>
-                        <source src="${media}" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                    <div class="w-full h-48 bg-gradient-to-br from-cyber-blue/20 to-cyber-purple/20 rounded-lg flex items-center justify-center" style="display: none;">
-                        <i class="fas fa-video text-4xl text-cyber-blue"></i>
-                    </div>
-                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg flex items-center justify-center">
-                        <div class="text-center">
-                            <i class="fas fa-play text-2xl text-white mb-1"></i>
-                            <p class="text-white text-sm">Play Video</p>
-                        </div>
-                    </div>
-                `;
-                
-                // Add hover effect to play video preview
-                const video = mediaDiv.querySelector('video');
-                mediaDiv.addEventListener('mouseenter', function() {
-                    video.play();
-                });
-                mediaDiv.addEventListener('mouseleave', function() {
-                    video.pause();
-                    video.currentTime = 0;
-                });
-                
-                // Add click event for video lightbox
-                mediaDiv.addEventListener('click', function() {
-                    openVideoLightbox(media, `${project.title} - Video ${index + 1}`);
-                });
-            } else {
-                mediaDiv.innerHTML = `
-                    <img src="${media}" alt="${project.title} - Image ${index + 1}" 
-                         class="w-full h-48 object-cover rounded-lg group-hover:scale-105 transition-transform duration-300"
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <div class="w-full h-48 bg-gradient-to-br from-cyber-blue/20 to-cyber-purple/20 rounded-lg flex items-center justify-center" style="display: none;">
-                        <i class="fas fa-image text-4xl text-cyber-blue"></i>
-                    </div>
-                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg flex items-center justify-center">
-                        <i class="fas fa-search-plus text-2xl text-white"></i>
-                    </div>
-                `;
-                
-                // Add click event for image lightbox
-                mediaDiv.addEventListener('click', function() {
-                    openLightbox(media, `${project.title} - Image ${index + 1}`);
-                });
-            }
-            
-            gallery.appendChild(mediaDiv);
-        });
-
-        // Update description
-        const description = document.getElementById('project-description');
-        description.innerHTML = '';
-        project.description.forEach(paragraph => {
-            const p = document.createElement('p');
-            p.textContent = paragraph;
-            description.appendChild(p);
-        });
-
-        // Update tech stack
-        const techStack = document.getElementById('project-tech-stack');
-        techStack.innerHTML = '';
-        project.techStack.forEach(tech => {
-            const span = document.createElement('span');
-            span.className = 'px-3 py-1 bg-cyber-blue/20 text-cyber-blue rounded-full text-sm';
-            span.textContent = tech;
-            techStack.appendChild(span);
-        });
-
-        // Update features
-        const features = document.getElementById('project-features');
-        features.innerHTML = '';
-        project.features.forEach(feature => {
-            const li = document.createElement('li');
-            li.innerHTML = `<i class="fas fa-check text-cyber-blue mr-2"></i>${feature}`;
-            features.appendChild(li);
-        });
-
-        // Show modal
-        modal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-        
-        // Reset scroll position to top
-        const modalContent = modal.querySelector('.overflow-y-auto');
-        if (modalContent) {
-            modalContent.scrollTop = 0;
-        }
-        
-        // Alternative method to ensure scroll reset
-        setTimeout(() => {
-            if (modalContent) {
-                modalContent.scrollTop = 0;
-            }
-        }, 50);
-    }
-
-    function closeProjectModal() {
-        modal.classList.add('hidden');
-        document.body.style.overflow = 'auto';
-    }
-
-    function openLightbox(imageSrc, caption) {
-        const lightboxModal = document.getElementById('image-lightbox');
-        const lightboxImage = document.getElementById('lightbox-image');
-        const lightboxCaption = document.getElementById('lightbox-caption');
-        
-        // Hide video container if exists
-        const videoContainer = lightboxModal.querySelector('.video-container');
-        if (videoContainer) {
-            videoContainer.style.display = 'none';
-        }
-        
-        // Show image container
-        lightboxImage.style.display = 'block';
-        lightboxImage.src = imageSrc;
-        lightboxCaption.textContent = caption;
-        lightboxModal.classList.remove('hidden');
-    }
-
-    function openVideoLightbox(videoSrc, caption) {
-        const lightboxModal = document.getElementById('image-lightbox');
-        const lightboxImage = document.getElementById('lightbox-image');
-        const lightboxCaption = document.getElementById('lightbox-caption');
-        
-        // Hide image
-        lightboxImage.style.display = 'none';
-        
-        // Create or update video container
-        let videoContainer = lightboxModal.querySelector('.video-container');
-        if (!videoContainer) {
-            videoContainer = document.createElement('div');
-            videoContainer.className = 'video-container w-full max-h-[80vh] flex items-center justify-center';
-            videoContainer.innerHTML = `
-                <video class="w-full h-auto max-h-[80vh] object-contain rounded-lg" controls autoplay>
-                    <source src="" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-            `;
-            lightboxImage.parentNode.insertBefore(videoContainer, lightboxImage);
-        }
-        
-        // Update video source and show container
-        const video = videoContainer.querySelector('video');
-        video.querySelector('source').src = videoSrc;
-        video.load(); // Reload the video with new source
-        videoContainer.style.display = 'flex';
-        
-        lightboxCaption.textContent = caption;
-        lightboxModal.classList.remove('hidden');
-    }
-
-    function closeLightbox() {
-        const lightboxModal = document.getElementById('image-lightbox');
-        
-        // Stop video if playing
-        const videoContainer = lightboxModal.querySelector('.video-container');
-        if (videoContainer) {
-            const video = videoContainer.querySelector('video');
-            if (video) {
-                video.pause();
-                video.currentTime = 0;
-            }
-        }
-        
-        lightboxModal.classList.add('hidden');
-    }
-});
-
-// Function to setup event listeners for additional projects
-function setupAdditionalProjectListeners() {
-    const additionalProjectAreas = document.querySelectorAll('#additional-projects .view-project-area');
-    
-    additionalProjectAreas.forEach(card => {
-        // Remove existing listeners to avoid duplicates
-        card.removeEventListener('click', handleProjectAreaClick);
-        // Add new listener
-        card.addEventListener('click', handleProjectAreaClick);
-    });
-}
-
-// Separate function for handling project area clicks
-function handleProjectAreaClick(e) {
-    // Only trigger if the click wasn't on a button
-    if (!e.target.closest('button') && !e.target.closest('a')) {
-        const projectId = this.getAttribute('data-project');
-        // Get the modal elements directly since we're outside the DOMContentLoaded scope
-        const modal = document.getElementById('project-modal');
-        if (modal && projectsData[projectId]) {
-            openProjectModalExternal(projectId);
-        }
-    }
-}
-
-// External version of openProjectModal that can be called from outside DOMContentLoaded
-function openProjectModalExternal(projectId) {
+function openProjectModal(projectId) {
     const project = projectsData[projectId];
     if (!project) return;
 
     const modal = document.getElementById('project-modal');
-    
-    // Update modal content
+    document.getElementById('modal-category').textContent = project.category || 'Project Details';
     document.getElementById('modal-title').textContent = project.title;
-    
-    // Update project gallery
-    const gallery = document.getElementById('project-gallery').querySelector('.grid');
-    gallery.innerHTML = '';
-    project.images.forEach((media, index) => {
-        const mediaDiv = document.createElement('div');
-        mediaDiv.className = 'relative group cursor-pointer';
-        
-        // Check if the file is a video
-        const isVideo = media.toLowerCase().endsWith('.mp4') || media.toLowerCase().endsWith('.webm') || media.toLowerCase().endsWith('.mov');
-        
-        if (isVideo) {
-            mediaDiv.innerHTML = `
-                <video class="w-full h-48 object-cover rounded-lg group-hover:scale-105 transition-transform duration-300" muted loop>
-                    <source src="${media}" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-                <div class="w-full h-48 bg-gradient-to-br from-cyber-blue/20 to-cyber-purple/20 rounded-lg flex items-center justify-center" style="display: none;">
-                    <i class="fas fa-video text-4xl text-cyber-blue"></i>
-                </div>
-                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg flex items-center justify-center">
-                    <div class="text-center">
-                        <i class="fas fa-play text-2xl text-white mb-1"></i>
-                        <p class="text-white text-sm">Play Video</p>
-                    </div>
-                </div>
-            `;
-            
-            // Add hover effect to play video preview
-            const video = mediaDiv.querySelector('video');
-            mediaDiv.addEventListener('mouseenter', function() {
-                video.play();
-            });
-            mediaDiv.addEventListener('mouseleave', function() {
-                video.pause();
-                video.currentTime = 0;
-            });
-            
-            // Add click event for video lightbox
-            mediaDiv.addEventListener('click', function() {
-                openVideoLightboxExternal(media, `${project.title} - Video ${index + 1}`);
-            });
-        } else {
-            mediaDiv.innerHTML = `
-                <img src="${media}" alt="${project.title} - Image ${index + 1}" 
-                     class="w-full h-48 object-cover rounded-lg group-hover:scale-105 transition-transform duration-300"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="w-full h-48 bg-gradient-to-br from-cyber-blue/20 to-cyber-purple/20 rounded-lg flex items-center justify-center" style="display: none;">
-                    <i class="fas fa-image text-4xl text-cyber-blue"></i>
-                </div>
-                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg flex items-center justify-center">
-                    <i class="fas fa-search-plus text-2xl text-white"></i>
-                </div>
-            `;
-            
-            // Add click event for image lightbox
-            mediaDiv.addEventListener('click', function() {
-                openLightboxExternal(media, `${project.title} - Image ${index + 1}`);
-            });
-        }
-        
-        gallery.appendChild(mediaDiv);
-    });
 
-    // Update description
+    // Repo link
+    const repoLink = document.getElementById('modal-repo-link');
+    if (project.repoUrl) {
+        repoLink.href = project.repoUrl;
+        repoLink.classList.remove('hidden');
+    } else {
+        repoLink.classList.add('hidden');
+    }
+
+    // Gallery
+    const galleryWrapper = document.getElementById('project-gallery-wrapper');
+    const gallery = document.getElementById('project-gallery');
+    gallery.innerHTML = '';
+
+    if (project.images && project.images.length > 0) {
+        galleryWrapper.classList.remove('hidden');
+        project.images.forEach((media, index) => {
+            const mediaDiv = document.createElement('div');
+            mediaDiv.className = 'relative group cursor-pointer rounded-xl overflow-hidden border border-zinc-200 bg-stonesoft';
+            const isVideo = /\.(mp4|webm|mov)$/i.test(media);
+
+            if (isVideo) {
+                mediaDiv.innerHTML = `
+                    <video class="w-full h-48 object-cover" muted loop>
+                        <source src="${media}" type="video/mp4">
+                    </video>
+                    <div class="absolute inset-0 bg-zinc-950/40 group-hover:bg-zinc-950/25 transition-colors flex items-center justify-center">
+                        <span class="w-11 h-11 rounded-full bg-white/95 text-zinc-900 flex items-center justify-center shadow">
+                            <i class="fas fa-play text-xs ml-0.5"></i>
+                        </span>
+                    </div>
+                `;
+                const video = mediaDiv.querySelector('video');
+                mediaDiv.addEventListener('mouseenter', () => video.play());
+                mediaDiv.addEventListener('mouseleave', () => { video.pause(); video.currentTime = 0; });
+                mediaDiv.addEventListener('click', () => openVideoLightbox(media, `${project.title} — Video Demo`));
+            } else {
+                mediaDiv.innerHTML = `
+                    <img src="${media}" alt="${project.title} ${index + 1}" class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300">
+                    <div class="absolute inset-0 bg-zinc-950/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="px-3 py-1.5 rounded-full bg-white text-zinc-900 text-xs font-semibold">Enlarge</span>
+                    </div>
+                `;
+                mediaDiv.addEventListener('click', () => openLightbox(media, `${project.title} — Preview ${index + 1}`));
+            }
+            gallery.appendChild(mediaDiv);
+        });
+    } else {
+        galleryWrapper.classList.add('hidden');
+    }
+
+    // Description
     const description = document.getElementById('project-description');
     description.innerHTML = '';
-    project.description.forEach(paragraph => {
+    project.description.forEach(text => {
         const p = document.createElement('p');
-        p.textContent = paragraph;
+        p.textContent = text;
         description.appendChild(p);
     });
 
-    // Update tech stack
+    // Tech Stack
     const techStack = document.getElementById('project-tech-stack');
     techStack.innerHTML = '';
     project.techStack.forEach(tech => {
         const span = document.createElement('span');
-        span.className = 'px-3 py-1 bg-cyber-blue/20 text-cyber-blue rounded-full text-sm';
+        span.className = 'px-3 py-1 rounded-full bg-tealsoft text-tealbrand text-xs font-semibold';
         span.textContent = tech;
         techStack.appendChild(span);
     });
 
-    // Update features
+    // Features
     const features = document.getElementById('project-features');
     features.innerHTML = '';
-    project.features.forEach(feature => {
+    project.features.forEach(feat => {
         const li = document.createElement('li');
-        li.innerHTML = `<i class="fas fa-check text-cyber-blue mr-2"></i>${feature}`;
+        li.className = 'flex items-start gap-2.5';
+        li.innerHTML = `<i class="fas fa-check text-tealbrand mt-1 text-xs"></i><span>${feat}</span>`;
         features.appendChild(li);
     });
 
-    // Show modal
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
-    
-    // Reset scroll position to top
-    const modalContent = modal.querySelector('.overflow-y-auto');
-    if (modalContent) {
-        modalContent.scrollTop = 0;
-    }
-    
-    // Alternative method to ensure scroll reset
-    setTimeout(() => {
-        if (modalContent) {
-            modalContent.scrollTop = 0;
-        }
-    }, 50);
 }
 
-// External version of openLightbox
-function openLightboxExternal(imageSrc, caption) {
+function closeProjectModal() {
+    const modal = document.getElementById('project-modal');
+    if (modal) modal.classList.add('hidden');
+    document.body.style.overflow = 'auto';
+}
+
+function openLightbox(imageSrc, caption) {
     const lightboxModal = document.getElementById('image-lightbox');
     const lightboxImage = document.getElementById('lightbox-image');
     const lightboxCaption = document.getElementById('lightbox-caption');
-    
-    // Hide video container if exists
+
     const videoContainer = lightboxModal.querySelector('.video-container');
-    if (videoContainer) {
-        videoContainer.style.display = 'none';
-    }
-    
-    // Show image container
+    if (videoContainer) videoContainer.style.display = 'none';
+
     lightboxImage.style.display = 'block';
     lightboxImage.src = imageSrc;
     lightboxCaption.textContent = caption;
     lightboxModal.classList.remove('hidden');
 }
 
-// External version of openVideoLightbox
-function openVideoLightboxExternal(videoSrc, caption) {
+function openVideoLightbox(videoSrc, caption) {
     const lightboxModal = document.getElementById('image-lightbox');
     const lightboxImage = document.getElementById('lightbox-image');
     const lightboxCaption = document.getElementById('lightbox-caption');
-    
-    // Hide image
+
     lightboxImage.style.display = 'none';
-    
-    // Create or update video container
+
     let videoContainer = lightboxModal.querySelector('.video-container');
     if (!videoContainer) {
         videoContainer = document.createElement('div');
         videoContainer.className = 'video-container w-full max-h-[80vh] flex items-center justify-center';
         videoContainer.innerHTML = `
-            <video class="w-full h-auto max-h-[80vh] object-contain rounded-lg" controls autoplay>
+            <video class="w-full h-auto max-h-[80vh] object-contain rounded-xl bg-black" controls autoplay>
                 <source src="" type="video/mp4">
-                Your browser does not support the video tag.
             </video>
         `;
         lightboxImage.parentNode.insertBefore(videoContainer, lightboxImage);
     }
-    
-    // Update video source and show container
+
     const video = videoContainer.querySelector('video');
     video.querySelector('source').src = videoSrc;
-    video.load(); // Reload the video with new source
+    video.load();
     videoContainer.style.display = 'flex';
-    
+
     lightboxCaption.textContent = caption;
     lightboxModal.classList.remove('hidden');
 }
+
+function closeLightbox() {
+    const lightboxModal = document.getElementById('image-lightbox');
+    const videoContainer = lightboxModal.querySelector('.video-container');
+    if (videoContainer) {
+        const video = videoContainer.querySelector('video');
+        if (video) {
+            video.pause();
+            video.currentTime = 0;
+        }
+    }
+    lightboxModal.classList.add('hidden');
+}
+
+// Hero: quiet, drifting network of nodes and links (the site's subject, rendered softly)
+(function () {
+    const canvas = document.getElementById('net-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const LINK = 150;
+    let w = 0, h = 0, dpr = 1, nodes = [], packets = [], raf = null, visible = true;
+    const mouse = { x: -9999, y: -9999 };
+
+    function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.clientWidth; h = canvas.clientHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.max(22, Math.min(60, Math.round((w * h) / 22000)));
+        nodes = Array.from({ length: count }, () => ({
+            x: Math.random() * w, y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+            r: 1.6 + Math.random() * 1.8
+        }));
+        packets = [];
+    }
+
+    function frame() {
+        ctx.clearRect(0, 0, w, h);
+        for (const n of nodes) {
+            if (!reduce) {
+                n.x += n.vx; n.y += n.vy;
+                if (n.x < 0 || n.x > w) n.vx *= -1;
+                if (n.y < 0 || n.y > h) n.vy *= -1;
+            }
+        }
+        const links = [];
+        for (let i = 0; i < nodes.length; i++) {
+            for (let j = i + 1; j < nodes.length; j++) {
+                const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+                const d = Math.hypot(dx, dy);
+                if (d < LINK) {
+                    links.push([i, j]);
+                    ctx.strokeStyle = `rgba(15,76,92,${0.2 * (1 - d / LINK)})`;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
+                }
+            }
+            const md = Math.hypot(nodes[i].x - mouse.x, nodes[i].y - mouse.y);
+            if (md < 180) {
+                ctx.strokeStyle = `rgba(169,122,44,${0.45 * (1 - md / 180)})`;
+                ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+            }
+        }
+        for (const n of nodes) {
+            ctx.fillStyle = 'rgba(15,76,92,0.38)';
+            ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+        }
+        if (!reduce) {
+            if (links.length && packets.length < 6 && Math.random() < 0.03) {
+                const l = links[Math.floor(Math.random() * links.length)];
+                packets.push({ a: l[0], b: l[1], t: 0 });
+            }
+            packets = packets.filter(p => p.t < 1);
+            for (const p of packets) {
+                p.t += 0.012;
+                const A = nodes[p.a], B = nodes[p.b];
+                ctx.fillStyle = 'rgba(169,122,44,0.9)';
+                ctx.beginPath(); ctx.arc(A.x + (B.x - A.x) * p.t, A.y + (B.y - A.y) * p.t, 2.6, 0, Math.PI * 2); ctx.fill();
+            }
+        }
+        raf = (!reduce && visible) ? requestAnimationFrame(frame) : null;
+    }
+
+    function start() { if (!raf) raf = requestAnimationFrame(frame); }
+
+    resize();
+    frame();
+    window.addEventListener('resize', () => { resize(); if (reduce) frame(); });
+    const hero = document.getElementById('home');
+    if (hero && !reduce) {
+        hero.addEventListener('mousemove', e => {
+            const r = canvas.getBoundingClientRect();
+            mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+        });
+        hero.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
+        new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) start(); }).observe(hero);
+    }
+})();
+
+// Graceful placeholder for project thumbnails whose image file is missing
+document.querySelectorAll('.view-project-area img').forEach(img => {
+    const hide = () => { img.style.display = 'none'; img.parentElement.classList.add('img-missing'); };
+    if (img.complete && img.naturalWidth === 0) hide();
+    img.addEventListener('error', hide);
+});
+
+// Projects: show a short list first, expand on demand
+document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('projects-grid');
+    const wrap = document.getElementById('projects-more');
+    const btn = document.getElementById('toggle-projects');
+    if (!grid || !wrap || !btn) return;
+    let expanded = false;
+
+    const apply = () => {
+        const cards = [...grid.querySelectorAll('.project-card')].filter(c => !c.classList.contains('hidden'));
+        const limit = cards[0] && cards[0].classList.contains('featured') ? 5 : 6;
+        cards.forEach((c, i) => c.classList.toggle('more-hidden', !expanded && i >= limit));
+        wrap.style.display = cards.length <= limit ? 'none' : 'flex';
+        btn.textContent = expanded ? 'Show fewer projects' : `Show all projects (${cards.length})`;
+        btn.setAttribute('aria-expanded', String(expanded));
+    };
+
+    btn.addEventListener('click', () => {
+        expanded = !expanded;
+        apply();
+        if (!expanded) document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () => { expanded = false; apply(); }));
+    apply();
+});
